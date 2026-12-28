@@ -2,7 +2,7 @@
 
 # Md Irshad — Portfolio
 
-### Senior Cloud & AI Platform Engineer
+### Lead AI Platform & MLOps Engineer
 
 **🌐 Live site: [abdusirshad.github.io/portfolio](https://abdusirshad.github.io/portfolio)**
 
@@ -19,11 +19,11 @@ This repository hosts my portfolio website (`index.html`, served via GitHub Page
 
 ## About
 
-Senior Cloud & AI Platform Engineer with **7+ years** building and operating production platforms on **AWS and Microsoft Azure** for regulated banking, fintech, and enterprise SaaS. Currently platform engineer for the **NUMO AI-for-SDLC** programme at **First Abu Dhabi Bank (FAB, UAE)** — AKS-based MLOps with banking-grade security controls.
+Lead AI Platform & MLOps Engineer with **7+ years** building and operating cloud infrastructure for banking and fintech. Architect and owner of a dual-cloud **Foundation Model platform** on AKS and EKS at **SiriusAI**, with Argo orchestration and scale-to-zero GPU pools, and lead of four engineers delivering AI platforms on Kubernetes, including for First Abu Dhabi Bank.
 
-- **Specialties:** Kubernetes (EKS/AKS), Terraform IaC, CI/CD & GitOps, MLOps, DevSecOps, SRE, FinOps
+- **Specialties:** Kubernetes (EKS/AKS), Argo Workflows, GPU scheduling, Terraform IaC, CI/CD & GitOps, MLOps, DevSecOps, SRE, FinOps
 - **Certifications:** CKA · Azure Administrator (AZ-104) · Azure Fundamentals (AZ-900)
-- **Open to:** Remote senior Cloud / DevOps / Platform / MLOps / DevSecOps roles (US · UK · Australia)
+- **Open to:** Remote lead and senior Cloud / DevOps / Platform / MLOps / DevSecOps roles (US · UK · Australia)
 
 ## Featured Projects
 
@@ -41,12 +41,12 @@ Each repo is runnable with a green CI pipeline — clone and follow the Quicksta
 
 ## Experience
 
-- **SiriusAI** — Platform engineer for **NUMO (AI-for-SDLC)** on Azure AKS for First Abu Dhabi Bank; MLOps pipelines, secure model deployment, Terraform-managed Azure infrastructure.
-- **Biz2 Credit** — Senior DevOps Engineer; production EKS, 750+ Linux servers at fintech scale, Karpenter spot-scaling FinOps.
-- **Tata Consultancy Services** — DevOps Engineer; first cloud deployment of the BaNCS core-banking platform on AWS in a regulated environment.
+- **SiriusAI** — Lead AI Platform & MLOps Engineer; Foundation Model platform on AKS and EKS, NUMO SDLC for First Abu Dhabi Bank, Terraform for Azure and AWS, and Trivy gates across 53 pipelines.
+- **Biz2Credit** — Senior DevOps Engineer; EKS clusters hosting 50+ microservices, 750+ Linux servers, and $200k+ annual savings with Karpenter and S3 lifecycle policies.
+- **Tata Consultancy Services** — DevOps Engineer; led a financial client's first AWS deployment of the BaNCS core banking system.
 
 ---
 
 <div align="center">
-<i>Open to remote senior Cloud / DevOps / Platform / MLOps / DevSecOps roles — US 🇺🇸 · UK 🇬🇧 · Australia 🇦🇺</i>
+<i>Open to remote lead and senior Cloud / DevOps / Platform / MLOps / DevSecOps roles — US 🇺🇸 · UK 🇬🇧 · Australia 🇦🇺</i>
 </div>
