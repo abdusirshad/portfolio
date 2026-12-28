@@ -899,7 +899,7 @@
       <div class="timeline-card">
         <div class="exp-header">
           <div>
-            <div class="exp-company">SiriusAI <span>- Cloud-Native Enterprise AI</span></div>
+            <div class="exp-company">SiriusAI <span>- Cloud-Native Enterprise AI Platform Company</span></div>
             <div class="exp-role">Lead AI Platform & MLOps Engineer</div>
           </div>
           <span class="exp-date">Oct 2025 - Present</span>
@@ -911,16 +911,21 @@
           <div class="exp-metric"><span class="exp-metric-num">4 wks</span><span class="exp-metric-label">Azure Tenant Migration</span></div>
         </div>
         <ul class="exp-bullets">
-          <li>Set the platform roadmap and release standards, mentor engineers on deployment design, and lead architecture reviews with <strong>First Abu Dhabi Bank</strong>.</li>
-          <li>Architected and own a cloud-portable <strong>Foundation Model platform</strong> on <strong>AKS and EKS</strong> to pre-train, evaluate, and serve a customer-behaviour foundation model across four environments.</li>
-          <li>Built <strong>25 Argo WorkflowTemplates</strong> across four pluggable model architectures and three products, with one platform-independent template set for both clouds.</li>
-          <li>Built a <strong>GPU node-pool autoscaler</strong> that scales pools to zero behind an in-use safety check, and scheduled H100 and A10G jobs with node affinity and tolerations.</li>
-          <li>Shipped <strong>NUMO SDLC</strong> with FastAPI, Azure OpenAI, and pgvector RAG, cutting the analyst-to-delivery cycle from <strong>3-5 days to under 4 hours</strong>.</li>
-          <li>Designed and shipped <strong>airev</strong>, an LLM-based CLI and pytest plugin that reviews repositories for production readiness across 13 engineering dimensions.</li>
-          <li>Built the <strong>Fulcrum</strong> credit-risk scorecard batch platform on AKS with five Argo WorkflowTemplates and an HTTP API over five modules.</li>
-          <li>Authored <strong>Terraform</strong> for Azure and AWS, including a high-availability Azure-to-AWS site-to-site VPN with monitoring and alerting.</li>
-          <li>Enforced blocking <strong>Trivy HIGH/CRITICAL gates</strong> across 53 Azure DevOps pipelines and moved CI/CD to <strong>OIDC workload identity federation</strong>.</li>
-          <li>Led a <strong>four-week Azure tenant migration</strong> from India to the US with zero downtime or data loss.</li>
+          <li><strong>Technical leadership:</strong> Set the platform roadmap and release standards, mentor engineers on deployment design, and lead architecture reviews with First Abu Dhabi Bank.</li>
+          <li><strong>Foundation Model platform:</strong> Architected and own a single-tenant, cloud-portable platform on <strong>AKS and EKS</strong> to pre-train, evaluate, and serve a customer-behaviour foundation model across four environments (Azure and AWS dev/UAT).</li>
+          <li>Authored ADRs establishing one platform-independent Argo template set for both clouds, replacing two diverged trees. Built <strong>25 Argo WorkflowTemplates</strong> across four pluggable model architectures and three products.</li>
+          <li>Designed the backend-to-runtime Argo contract: four parameters, one base64-encoded JSON config, and no secrets.</li>
+          <li>Built a <strong>GPU node-pool autoscaler</strong> driven by a five-minute CronWorkflow and job create/finish events; an admission planner scales pools to zero behind an in-use safety check. Scheduled H100 (AKS) and A10G (EKS) jobs across Karpenter, EKS node group, and AKS agent pool label schemes using node affinity and GPU tolerations.</li>
+          <li><strong>airev production-readiness review product:</strong> Designed and shipped an internal LLM-based product, delivered as a CLI and pytest plugin with an async submit/poll client, that reviews repositories across <strong>13 engineering dimensions</strong>, including secrets, CVEs, LLM-call resilience, observability, and ML/data trustworthiness.</li>
+          <li>Split the airev client from its engine and prompts so the wheel, published to a private Azure Artifacts feed, contains no internal IP. Deployed it on AKS behind a private App Gateway frontend with least-privilege RBAC, and added a CI stage where airev scans its own repository and emails the report.</li>
+          <li><strong>Fulcrum credit-risk scorecard platform:</strong> Built the batch platform on AKS with five Argo WorkflowTemplates, a VPN-scoped HTTP API over five modules, and a dedicated node pool. Added LLM Gateway authentication for Bedrock calls routed by model ID and fixed a prompt-block flattening bug that had disabled prompt caching.</li>
+          <li><strong>NUMO SDLC:</strong> Architected and shipped an AI delivery platform for First Abu Dhabi Bank using FastAPI, Azure OpenAI, and pgvector RAG. Automated requirements documents, Jira stories, Confluence pages, and BDD feature files, cutting the analyst-to-delivery cycle from <strong>3-5 days to under 4 hours</strong>.</li>
+          <li><strong>Cloud infrastructure:</strong> Sole author of the organization's Terraform estate, covering Azure (hub/spoke VNet, AKS, App Gateway, Key Vault, private PostgreSQL) and an AWS replica (VPC, EKS, SES, Bedrock, Client VPN).</li>
+          <li>Codified a high-availability, dual-tunnel Azure-to-AWS site-to-site VPN with monitoring and alerting. Upgraded the AKS control plane and reconciled live-cluster drift that had disabled workload identity and removed node-pool upgrade settings.</li>
+          <li><strong>Supply-chain security:</strong> Enforced blocking Trivy HIGH/CRITICAL gates across <strong>53 Azure DevOps pipelines</strong>. Traced each CVE from image layer to the originating Dockerfile instruction and fixed findings at source. Automated ACR/ECR image cleanup.</li>
+          <li>Eliminated long-lived cloud credentials from CI/CD through <strong>OIDC workload identity federation</strong>, with keyless pod access using <strong>IRSA</strong> on EKS and Azure Workload Identity on AKS.</li>
+          <li>Led a <strong>four-week Azure tenant migration</strong> from India to the US, rebuilding networking, identity, AKS, and CI/CD pipelines with zero downtime or data loss.</li>
+          <li>Set up <strong>Prometheus and Grafana</strong> from scratch on AKS, with custom dashboards and alerting rules for cluster, pod, and application metrics.</li>
         </ul>
         <div class="exp-tech">
           <span class="exp-tech-tag">AKS</span><span class="exp-tech-tag">EKS</span><span class="exp-tech-tag">Argo Workflows</span><span class="exp-tech-tag">NVIDIA GPU</span><span class="exp-tech-tag">Terraform</span><span class="exp-tech-tag">Helm</span><span class="exp-tech-tag">Azure OpenAI</span><span class="exp-tech-tag">Amazon Bedrock</span><span class="exp-tech-tag">pgvector</span><span class="exp-tech-tag">FastAPI</span><span class="exp-tech-tag">Azure DevOps</span><span class="exp-tech-tag">Trivy</span><span class="exp-tech-tag">Prometheus</span><span class="exp-tech-tag">Grafana</span>
