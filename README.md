@@ -27,7 +27,7 @@ Lead AI Platform & MLOps Engineer with **7+ years** building and operating cloud
 
 ## Enterprise Projects
 
-Private work, described on the [live site](https://abdusirshad.github.io/portfolio/#projects) with generalised architecture diagrams: Foundation Model Platform, NUMO SDLC, Next-Best-Action Platform, Credit-Risk Feature Platform, AI Code Review Service, Enterprise LLM Gateway, and Hub-and-Spoke Hybrid Network.
+Private work, described on the [live site](https://abdusirshad.github.io/portfolio/#projects) (architecture diagrams are private and shared on request): Foundation Model Platform, NUMO SDLC, Next-Best-Action Platform, Credit-Risk Feature Platform, AI Code Review Service, Enterprise LLM Gateway, and Hub-and-Spoke Hybrid Network.
 
 ## Open Source Projects
 

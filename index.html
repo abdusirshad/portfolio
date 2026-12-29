@@ -568,60 +568,14 @@
     }
 
     /* ── BROWSER MOCKUP ── */
-    .browser-frame {
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.1);
-      overflow: hidden;
-      margin-bottom: 1.75rem;
-      background: #0A0A0A;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-    }
-    .browser-bar {
-      display: flex; align-items: center; gap: 8px;
-      padding: 10px 14px;
-      background: rgba(255,255,255,0.03);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .browser-dots {
-      display: flex; gap: 5px;
-    }
-    .browser-dots span {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-    }
-    .arch-thumb {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: left top;
-      background: #fff;
-      border-radius: 10px;
-      margin-bottom: 1.25rem;
-    }
     .project-card.wide { grid-column: 1 / -1; }
-    .arch-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.25rem; margin: 1.25rem 0 1.75rem; }
-    .arch-link { display: block; text-decoration: none; min-width: 0; }
-    .arch-link .arch-thumb { margin-bottom: 0.6rem; }
-    .arch-link .project-link { font-size: 0.78rem; margin-top: 0; }
-    .arch-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
+    .access-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; }
+    .access-btn { padding: 0.45rem 1rem; border: 1px solid rgba(59,130,246,0.45); border-radius: 8px; color: var(--accent-hover); font-size: 0.78rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 0.3s, border-color 0.3s; }
+    .access-btn:hover { background: rgba(59,130,246,0.12); border-color: var(--accent); }
     .project-work { list-style: none; display: grid; gap: 0.5rem; }
     .project-work li { padding-left: 1rem; position: relative; }
     .project-work li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
     .arch-note { color: var(--muted, #A1A1AA); font-size: 0.9rem; max-width: 640px; margin-bottom: 1.5rem; }
-    .browser-url {
-      flex: 1; margin-left: 8px;
-      padding: 4px 10px; border-radius: 5px;
-      background: rgba(255,255,255,0.04);
-      font-size: 0.65rem; color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-    .browser-body {
-      padding: 2.45rem 1.5rem;
-    }
-    .browser-body svg { width: 100%; height: auto; }
 
     /* ── SKILLS ── */
     #skills {
@@ -814,7 +768,6 @@
       .exp-metric:last-child { border-bottom: none; padding-bottom: 0; }
       .freelance-grid { grid-template-columns: 1fr; }
       .certs-grid { flex-direction: column; }
-      .browser-frame { margin: 0 -0.5rem; }
       .hero-flow { display: none; }
     }
 
@@ -1038,20 +991,11 @@
     <p class="section-desc">Enterprise AI platforms and open-source infrastructure showcasing real-world patterns.</p>
 
     <div class="projects-label">Enterprise Projects</div>
-    <p class="arch-note">Private enterprise work, so the source code is not public. Diagrams are generalised reference architectures with identifying details removed. Select one to view it full size.</p>
+    <p class="arch-note">Private enterprise work, so the source code is not public. Architecture diagrams are private and shared only with approved requests.</p>
     <div class="projects-featured">
 
       <div class="project-card featured wide">
         <span class="project-badge">DUAL-CLOUD</span>
-        <div class="arch-row">
-          <a href="assets/architecture/foundation-model-platform.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/foundation-model-platform-thumb.webp" width="880" height="595" loading="lazy" alt="Platform architecture diagram" />
-            <span class="project-link">Platform: Open Full Diagram</span>
-          </a><a href="assets/architecture/foundation-model-training-pipelines.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/foundation-model-training-pipelines-thumb.webp" width="880" height="574" loading="lazy" alt="Training and Inference architecture diagram" />
-            <span class="project-link">Training and Inference: Open Full Diagram</span>
-          </a>
-        </div>
         <h3>Foundation Model Platform</h3>
         <div class="project-case">
           <div class="project-case-row">
@@ -1070,33 +1014,15 @@
             <span class="project-case-label">Scope</span>
             <div class="project-case-content"><div class="project-metrics"><span class="project-metric">25 WorkflowTemplates</span><span class="project-metric">4 environments</span><span class="project-metric">4 model architectures</span></div></div>
           </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Design</span>
+            <div class="project-case-content access-row"><span>Architecture diagrams are private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Foundation%20Model%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Foundation%20Model%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Foundation Model Platform architecture">Request Access</a></div>
+          </div>
         </div>
       </div>
 
       <div class="project-card featured">
         <span class="project-badge">IN PRODUCTION</span>
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">numo-sdlc / architecture</div>
-          </div>
-          <div class="browser-body">
-            <svg viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="0" y="32" width="58" height="36" rx="7" stroke="#3B82F6" stroke-width="1.2" fill="rgba(59,130,246,0.04)"/><text x="29" y="46" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="600">React</text><text x="29" y="58" text-anchor="middle" fill="#A1A1AA" font-size="6" font-family="Inter">MSAL SSO</text>
-              <path d="M58 50 L86 50" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4 2"/>
-              <rect x="86" y="32" width="68" height="36" rx="7" stroke="#3B82F6" stroke-width="1.2" fill="rgba(59,130,246,0.04)"/><text x="120" y="46" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="600">FastAPI</text><text x="120" y="58" text-anchor="middle" fill="#A1A1AA" font-size="6" font-family="Inter">6 RBAC modules</text>
-              <path d="M154 50 L184 50" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4 2"/>
-              <rect x="184" y="32" width="76" height="36" rx="7" stroke="#3B82F6" stroke-width="1.2" fill="rgba(59,130,246,0.04)"/><text x="222" y="46" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Inter" font-weight="600">Azure OpenAI</text><text x="222" y="58" text-anchor="middle" fill="#A1A1AA" font-size="6" font-family="Inter">RAG + SSE stream</text>
-              <path d="M260 42 L290 24" stroke="rgba(255,255,255,0.15)" stroke-width="0.8" stroke-dasharray="3 2"/>
-              <path d="M260 58 L290 76" stroke="rgba(255,255,255,0.15)" stroke-width="0.8" stroke-dasharray="3 2"/>
-              <rect x="290" y="10" width="58" height="26" rx="6" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="rgba(255,255,255,0.02)"/><text x="319" y="27" text-anchor="middle" fill="#A1A1AA" font-size="7" font-family="Inter">Jira OAuth</text>
-              <rect x="290" y="64" width="68" height="26" rx="6" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="rgba(255,255,255,0.02)"/><text x="324" y="81" text-anchor="middle" fill="#A1A1AA" font-size="7" font-family="Inter">Confluence</text>
-              <path d="M260 50 L360 50" stroke="rgba(255,255,255,0.1)" stroke-width="0.8" stroke-dasharray="3 2"/>
-              <rect x="360" y="32" width="38" height="36" rx="7" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="rgba(255,255,255,0.02)"/><text x="379" y="46" text-anchor="middle" fill="#A1A1AA" font-size="6.5" font-family="Inter">Cosmos</text><text x="379" y="57" text-anchor="middle" fill="#A1A1AA" font-size="6" font-family="Inter">pgvector</text>
-              <rect x="0" y="0" width="400" height="16" rx="5" fill="rgba(59,130,246,0.04)" stroke="rgba(59,130,246,0.1)" stroke-width="0.5"/><text x="200" y="11" text-anchor="middle" fill="#3B82F6" font-size="6.5" font-family="Inter" font-weight="600">AKS + Langfuse Observability + Entra ID Multi-Tenant</text>
-            </svg>
-          </div>
-        </div>
         <h3>NUMO - AI-Powered SDLC Automation</h3>
         <div class="project-case">
           <div class="project-case-row">
@@ -1115,20 +1041,15 @@
             <span class="project-case-label">Scope</span>
             <div class="project-case-content"><div class="project-metrics"><span class="project-metric">3-5 days to under 4 hrs</span><span class="project-metric">6 modules</span></div></div>
           </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Design</span>
+            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20NUMO%20-%20AI-Powered%20SDLC%20Automation&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20NUMO%20-%20AI-Powered%20SDLC%20Automation.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the NUMO - AI-Powered SDLC Automation architecture">Request Access</a></div>
+          </div>
         </div>
       </div>
 
       <div class="project-card featured">
         <span class="project-badge">ML ORCHESTRATION</span>
-        <div class="arch-row">
-          <a href="assets/architecture/next-best-action-platform.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/next-best-action-platform-thumb.webp" width="880" height="623" loading="lazy" alt="Platform architecture diagram" />
-            <span class="project-link">Platform: Open Full Diagram</span>
-          </a><a href="assets/architecture/recommendation-model-pipelines.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/recommendation-model-pipelines-thumb.webp" width="880" height="616" loading="lazy" alt="Model Pipelines architecture diagram" />
-            <span class="project-link">Model Pipelines: Open Full Diagram</span>
-          </a>
-        </div>
         <h3>Next-Best-Action Platform</h3>
         <div class="project-case">
           <div class="project-case-row">
@@ -1147,17 +1068,15 @@
             <span class="project-case-label">Scope</span>
             <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">2 model families</span></div></div>
           </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Design</span>
+            <div class="project-case-content access-row"><span>Architecture diagrams are private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Next-Best-Action%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Next-Best-Action%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Next-Best-Action Platform architecture">Request Access</a></div>
+          </div>
         </div>
       </div>
 
       <div class="project-card featured">
         <span class="project-badge">BATCH PLATFORM</span>
-        <div class="arch-row">
-          <a href="assets/architecture/credit-risk-feature-platform.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/credit-risk-feature-platform-thumb.webp" width="880" height="552" loading="lazy" alt="Platform architecture diagram" />
-            <span class="project-link">Platform: Open Full Diagram</span>
-          </a>
-        </div>
         <h3>Credit-Risk Feature Platform</h3>
         <div class="project-case">
           <div class="project-case-row">
@@ -1176,17 +1095,15 @@
             <span class="project-case-label">Scope</span>
             <div class="project-case-content"><div class="project-metrics"><span class="project-metric">5 WorkflowTemplates</span><span class="project-metric">5 modules</span></div></div>
           </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Design</span>
+            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Credit-Risk%20Feature%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Credit-Risk%20Feature%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Credit-Risk Feature Platform architecture">Request Access</a></div>
+          </div>
         </div>
       </div>
 
       <div class="project-card featured">
         <span class="project-badge">LLM PRODUCT</span>
-        <div class="arch-row">
-          <a href="assets/architecture/ai-code-review-service.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/ai-code-review-service-thumb.webp" width="880" height="536" loading="lazy" alt="Service architecture diagram" />
-            <span class="project-link">Service: Open Full Diagram</span>
-          </a>
-        </div>
         <h3>AI Code Review Service</h3>
         <div class="project-case">
           <div class="project-case-row">
@@ -1205,17 +1122,15 @@
             <span class="project-case-label">Scope</span>
             <div class="project-case-content"><div class="project-metrics"><span class="project-metric">13 engineering dimensions</span></div></div>
           </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Design</span>
+            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20AI%20Code%20Review%20Service&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20AI%20Code%20Review%20Service.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the AI Code Review Service architecture">Request Access</a></div>
+          </div>
         </div>
       </div>
 
       <div class="project-card featured">
         <span class="project-badge">INTEGRATION</span>
-        <div class="arch-row">
-          <a href="assets/architecture/enterprise-llm-gateway.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/enterprise-llm-gateway-thumb.webp" width="880" height="573" loading="lazy" alt="Gateway architecture diagram" />
-            <span class="project-link">Gateway: Open Full Diagram</span>
-          </a>
-        </div>
         <h3>Enterprise LLM Gateway</h3>
         <div class="project-case">
           <div class="project-case-row">
@@ -1234,17 +1149,15 @@
             <span class="project-case-label">Scope</span>
             <div class="project-case-content"><div class="project-metrics"><span class="project-metric">Routing by model ID</span><span class="project-metric">Prompt caching</span></div></div>
           </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Design</span>
+            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Enterprise%20LLM%20Gateway&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Enterprise%20LLM%20Gateway.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Enterprise LLM Gateway architecture">Request Access</a></div>
+          </div>
         </div>
       </div>
 
       <div class="project-card featured">
         <span class="project-badge">TERRAFORM</span>
-        <div class="arch-row">
-          <a href="assets/architecture/hub-spoke-hybrid-network.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
-            <img class="arch-thumb" src="assets/architecture/hub-spoke-hybrid-network-thumb.webp" width="880" height="534" loading="lazy" alt="Network architecture diagram" />
-            <span class="project-link">Network: Open Full Diagram</span>
-          </a>
-        </div>
         <h3>Hub-and-Spoke Hybrid Network</h3>
         <div class="project-case">
           <div class="project-case-row">
@@ -1262,6 +1175,10 @@
           <div class="project-case-row">
             <span class="project-case-label">Scope</span>
             <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">Redundant tunnels</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Design</span>
+            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Hub-and-Spoke%20Hybrid%20Network&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Hub-and-Spoke%20Hybrid%20Network.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Hub-and-Spoke Hybrid Network architecture">Request Access</a></div>
           </div>
         </div>
       </div>
