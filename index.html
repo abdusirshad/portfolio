@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Md. Irshad - Lead AI Platform & MLOps Engineer" />
-  <meta name="twitter:description" content="AWS, Azure, Kubernetes, Terraform, RAG pipelines, DevSecOps, and production AI platforms for regulated environments." />
+  <meta name="twitter:description" content="Lead AI Platform & MLOps Engineer. Dual-cloud Foundation Model platform on AKS and EKS, with Argo Workflows, GPU scheduling, Terraform, and DevSecOps for banking and fintech." />
   <meta name="twitter:image" content="https://abdusirshad.github.io/portfolio/og-thumbnail.png" />
   <link rel="canonical" href="https://abdusirshad.github.io/portfolio" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +96,7 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal, .reveal-card { opacity: 1; transform: none; transition: none; }
       .cursor { animation: none !important; }
-      .hero-flow { animation: none !important; opacity: 0.35 !important; }
+      .hero-flow { animation: none !important; opacity: 0.85 !important; }
     }
 
     /* ── NAVIGATION ── */
@@ -196,7 +196,7 @@
     .hero-tech:hover { border-color: rgba(59,130,246,0.4); color: var(--text); }
     .hero-flow {
       display: flex; align-items: center; justify-content: center; gap: 0;
-      margin-bottom: 3rem; opacity: 0.35;
+      margin-bottom: 3rem; opacity: 0.85;
     }
     .hero-flow-node {
       font-size: 0.65rem; font-weight: 500; color: var(--muted);
@@ -214,8 +214,8 @@
       border: 2px solid transparent; border-left: 3px solid rgba(255,255,255,0.2);
     }
     @keyframes flowPulse {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 0.6; }
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
     }
     .hero-flow { animation: flowPulse 4s ease-in-out infinite; }
     .hero-btns {
@@ -265,17 +265,17 @@
       background: var(--bg2);
     }
     .impact-stats {
-      display: flex; gap: 0; margin-bottom: 3rem;
-      flex-wrap: wrap;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
+      margin: 2.5rem 0 3rem;
     }
     .impact-stat {
-      padding: 0 2.5rem;
+      padding: 0 clamp(1rem, 2vw, 1.75rem);
       border-right: 1px solid var(--border);
     }
     .impact-stat:first-child { padding-left: 0; }
     .impact-stat:last-child { border-right: none; }
     .impact-stat-num {
-      font-size: 2.75rem; font-weight: 800;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem); font-weight: 800; white-space: nowrap;
       color: var(--text);
       letter-spacing: -0.04em;
       line-height: 1;
@@ -285,11 +285,14 @@
       font-size: 0.72rem; color: var(--muted); font-weight: 500;
       text-transform: uppercase; letter-spacing: 0.05em;
     }
-    .impact-text {
-      max-width: 720px;
-      font-size: 1.05rem; color: var(--muted); line-height: 1.85;
+    .impact-stat-note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-top: 0.5rem; }
+    .impact-highlights {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem;
+      padding-top: 2.5rem; border-top: 1px solid var(--border);
     }
-    .impact-text strong { color: var(--text); font-weight: 600; }
+    .impact-highlight h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .impact-highlight p { font-size: 0.95rem; color: var(--muted); line-height: 1.75; }
+    .impact-highlight strong { color: var(--text); font-weight: 600; }
 
     /* ── EXPERIENCE ── */
     #experience {
@@ -766,8 +769,10 @@
 
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
-      .impact-stats { flex-direction: column; gap: 1.5rem; }
-      .impact-stat { padding: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+      .impact-stats { grid-template-columns: 1fr; gap: 1.5rem; }
+      .impact-highlights { grid-template-columns: 1fr; gap: 1.75rem; }
+      .impact-stat-num { font-size: 2.5rem; }
+      .impact-stat, .impact-stat:last-child { padding: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
       .impact-stat:last-child { border-bottom: none; padding-bottom: 0; }
       .projects-featured { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
@@ -803,7 +808,7 @@
       .skill-cat { min-width: unset; }
       .timeline-card { padding: 2rem 0; }
       .timeline-card::before { display: none; }
-      .exp-header { flex-direction: column; }
+      .exp-header { flex-direction: column; margin-bottom: 1.25rem; }
       .exp-metrics { flex-direction: column; gap: 1rem; }
       .exp-metric { padding: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
       .exp-metric:last-child { border-bottom: none; padding-bottom: 0; }
@@ -852,26 +857,26 @@
 <section id="hero">
   <div class="hero-glow"></div>
   <div class="hero-content">
-    <h1>Building AI Infrastructure<br>that scales.</h1>
-    <p class="hero-role"><strong>Lead AI Platform & MLOps Engineer</strong> - 7+ years shipping production infrastructure on AWS & Azure for regulated banking and enterprise SaaS.</p>
-    <p class="hero-current">Currently building enterprise AI platforms at <strong>SiriusAI</strong>.</p>
+    <h1>Building AI Platforms<br>across Azure and AWS.</h1>
+    <p class="hero-role"><strong>Lead AI Platform & MLOps Engineer</strong> - 7+ years building and operating cloud infrastructure for banking and fintech.</p>
+    <p class="hero-current">Currently at <strong>SiriusAI</strong>, where I architected and own a dual-cloud <strong>Foundation Model platform</strong> on AKS and EKS.</p>
     <div class="hero-techs">
-      <span class="hero-tech">AWS</span>
-      <span class="hero-tech">Azure</span>
       <span class="hero-tech">Kubernetes</span>
-      <span class="hero-tech">Terraform</span>
       <span class="hero-tech">Argo Workflows</span>
       <span class="hero-tech">GPU Scheduling</span>
+      <span class="hero-tech">Terraform</span>
+      <span class="hero-tech">Amazon Bedrock</span>
+      <span class="hero-tech">Azure OpenAI</span>
       <span class="hero-tech">RAG Pipelines</span>
       <span class="hero-tech">DevSecOps</span>
     </div>
     <div class="hero-flow">
-      <span class="hero-flow-node">GitHub</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">Actions</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">Terraform</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">AKS</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">Azure OpenAI</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">Grafana</span>
+      <span class="hero-flow-node">Azure DevOps</span><span class="hero-flow-arrow"></span>
+      <span class="hero-flow-node">Trivy</span><span class="hero-flow-arrow"></span>
+      <span class="hero-flow-node">ACR / ECR</span><span class="hero-flow-arrow"></span>
+      <span class="hero-flow-node">AKS / EKS</span><span class="hero-flow-arrow"></span>
+      <span class="hero-flow-node">Argo Workflows</span><span class="hero-flow-arrow"></span>
+      <span class="hero-flow-node">GPU Pools</span>
     </div>
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View Projects</a>
@@ -887,24 +892,39 @@
     <h2>Engineering infrastructure that ships AI to production.</h2>
     <div class="impact-stats">
       <div class="impact-stat">
-        <div class="impact-stat-num">99.99%</div>
-        <div class="impact-stat-label">Availability SLA (Biz2Credit)</div>
-      </div>
-      <div class="impact-stat">
-        <div class="impact-stat-num">750+</div>
-        <div class="impact-stat-label">Linux Servers</div>
+        <div class="impact-stat-num">&lt; 4 hrs</div>
+        <div class="impact-stat-label">Analyst-to-Delivery Cycle</div>
+        <div class="impact-stat-note">NUMO SDLC, down from 3-5 days</div>
       </div>
       <div class="impact-stat">
         <div class="impact-stat-num">53</div>
         <div class="impact-stat-label">Security-Gated Pipelines</div>
+        <div class="impact-stat-note">Trivy HIGH/CRITICAL gates at SiriusAI</div>
       </div>
       <div class="impact-stat">
-        <div class="impact-stat-num">25</div>
-        <div class="impact-stat-label">Argo WorkflowTemplates</div>
+        <div class="impact-stat-num">$200K+</div>
+        <div class="impact-stat-label">Saved Per Year</div>
+        <div class="impact-stat-note">EKS on Spot and S3 lifecycle rules at Biz2Credit</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-stat-num">99.99%</div>
+        <div class="impact-stat-label">Availability SLA Met</div>
+        <div class="impact-stat-note">Three-region AWS platform at Biz2Credit</div>
       </div>
     </div>
-    <div class="impact-text">
-      <p>Lead AI Platform & MLOps Engineer with <strong>7+ years</strong> building and operating cloud infrastructure for banking and fintech. Architect and owner of a dual-cloud <strong>Foundation Model platform</strong> on AKS and EKS, with Argo orchestration and scale-to-zero GPU pools. Lead four engineers delivering AI platforms on Kubernetes, including <strong>NUMO SDLC</strong> for First Abu Dhabi Bank.</p>
+    <div class="impact-highlights">
+      <div class="impact-highlight">
+        <h3>AI Platforms</h3>
+        <p>Architect and owner of the <strong>Foundation Model platform</strong>: 25 Argo WorkflowTemplates across AKS and EKS, with GPU pools that scale to zero.</p>
+      </div>
+      <div class="impact-highlight">
+        <h3>Security and Delivery</h3>
+        <p>Removed long-lived cloud credentials from CI/CD with <strong>OIDC federation</strong>, and gave pods keyless access through IRSA and Azure Workload Identity.</p>
+      </div>
+      <div class="impact-highlight">
+        <h3>Leadership</h3>
+        <p>Lead <strong>four engineers</strong>, set the platform roadmap, and led a four-week Azure tenant migration with zero downtime or data loss.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -956,27 +976,27 @@
       <div class="timeline-card">
         <div class="exp-header">
           <div>
-            <div class="exp-company">Biz2Credit <span>- Global Fintech SaaS</span></div>
+            <div class="exp-company">Biz2Credit <span>- SaaS-Based Global Fintech</span></div>
             <div class="exp-role">Senior DevOps Engineer</div>
           </div>
           <span class="exp-date">Oct 2021 - Sep 2025</span>
         </div>
         <div class="exp-metrics">
-          <div class="exp-metric"><span class="exp-metric-num">$200k+</span><span class="exp-metric-label">Annual Savings</span></div>
+          <div class="exp-metric"><span class="exp-metric-num">$200K+</span><span class="exp-metric-label">Annual Savings</span></div>
           <div class="exp-metric"><span class="exp-metric-num">99.99%</span><span class="exp-metric-label">Availability SLA</span></div>
           <div class="exp-metric"><span class="exp-metric-num">750+</span><span class="exp-metric-label">Linux Servers</span></div>
           <div class="exp-metric"><span class="exp-metric-num">40%</span><span class="exp-metric-label">Lower MTTR</span></div>
         </div>
         <ul class="exp-bullets">
-          <li>Designed <strong>AWS infrastructure across three regions</strong> for fintech applications processing <strong>10,000+ loan transactions daily</strong>.</li>
-          <li>Saved more than <strong>$200,000 annually</strong> with Karpenter on Spot Instances and S3 lifecycle policies, cutting compute costs 30-40% and storage costs 25%.</li>
-          <li>Migrated <strong>40+ services</strong> to AWS, cutting infrastructure provisioning from <strong>3 days to 2 hours</strong> and release-related incidents by 30%.</li>
-          <li>Operated <strong>EKS clusters</strong> hosting 50+ microservices with zero-downtime upgrades, and accelerated delivery by 40% across 10+ teams.</li>
-          <li>Built a <strong>GitOps workflow</strong> with GitLab CI and Argo CD, replacing manual deployments with auditable releases and automated drift detection.</li>
-          <li>Standardized environments for 30+ microservices with <strong>Terraform and CloudFormation</strong>, reducing manual setup time by 90%.</li>
-          <li>Administered <strong>self-managed GitLab</strong> for 10+ teams, covering role-based access, protected branches, merge approvals, and SSO.</li>
-          <li>Automated patching across <strong>750+ Linux servers</strong> with Ansible, saving 20+ hours per week with Python and Bash.</li>
-          <li>Hardened security with <strong>IAM, KMS, and Systems Manager</strong>, mitigating 100+ vulnerabilities, and ran scheduled recovery testing for 15+ production RDS databases.</li>
+          <li>Designed <strong>AWS infrastructure across three regions</strong> for fintech applications processing <strong>10,000+ loan transactions daily</strong>, meeting a <strong>99.99% availability SLA</strong>.</li>
+          <li>Saved more than <strong>$200,000 annually</strong> by scaling EKS on Spot Instances with Karpenter and applying S3 lifecycle policies, cutting compute costs 30-40% and storage costs 25%.</li>
+          <li>Migrated <strong>40+ services</strong> to AWS, cutting infrastructure provisioning from <strong>3 days to 2 hours</strong>. Onboarded 10+ engineering teams and reduced release-related incidents by 30%.</li>
+          <li>Operated EKS clusters hosting <strong>50+ microservices</strong> with zero-downtime upgrades. Accelerated delivery by 40% across 10+ teams using parallel CI jobs and quality gates.</li>
+          <li>Built a <strong>GitOps workflow</strong> with GitLab CI and Argo CD to sync Kubernetes manifests into EKS, replacing manual kubectl and Helm deployments with auditable releases and automated drift detection.</li>
+          <li>Standardized dev, staging, and production environments for <strong>30+ microservices</strong> with Terraform and CloudFormation, reducing manual setup time by <strong>90%</strong>.</li>
+          <li>Administered <strong>self-managed GitLab</strong> for 10+ engineering teams, covering namespace design, role-based access, protected branches, mandatory merge request approvals, and Entra ID SSO.</li>
+          <li>Automated patching across <strong>750+ Linux servers</strong> with Ansible and saved 20+ hours per week with Python and Bash. Directed incident response, cutting mean time to recovery by <strong>40%</strong>.</li>
+          <li>Hardened security with AWS IAM, KMS, Systems Manager, and certificate rotation, mitigating <strong>100+ vulnerabilities</strong>. Established 60-day backup retention for <strong>15+ production RDS databases</strong> with scheduled recovery testing.</li>
         </ul>
         <div class="exp-tech">
           <span class="exp-tech-tag">AWS</span><span class="exp-tech-tag">EKS</span><span class="exp-tech-tag">Terraform</span><span class="exp-tech-tag">CloudFormation</span><span class="exp-tech-tag">Argo CD</span><span class="exp-tech-tag">GitLab CI</span><span class="exp-tech-tag">Jenkins</span><span class="exp-tech-tag">Karpenter</span><span class="exp-tech-tag">Ansible</span><span class="exp-tech-tag">Helm</span><span class="exp-tech-tag">Python</span>
@@ -996,15 +1016,13 @@
           <div class="exp-metric"><span class="exp-metric-num">50%</span><span class="exp-metric-label">Manual Effort Reduced</span></div>
         </div>
         <ul class="exp-bullets">
-          <li>Led a financial client's <strong>first AWS deployment of the BaNCS core banking system</strong> in a regulated environment.</li>
-          <li>Designed secure <strong>AWS infrastructure</strong> with EC2, VPC, Security Groups, Route 53, and EFS, plus SLI-based CloudWatch monitoring and alerting.</li>
-          <li>Configured <strong>JBoss Application Server</strong> in domain mode on RHEL with clustering and failover support.</li>
-          <li><strong>Apache reverse proxy + HAProxy</strong> for load balancing and reliable traffic routing at scale.</li>
-          <li>Built <strong>CI/CD pipelines</strong> with Jenkins and GitLab CI, boosting release frequency and reliability.</li>
-          <li>Custom <strong>Bash scripts and cron jobs</strong> automating system tasks - 50% manual effort reduction.</li>
+          <li>Led a financial client's first AWS deployment of the <strong>BaNCS core banking system</strong>, with load balancing and reverse proxies for horizontal scaling.</li>
+          <li>Architected secure, highly available <strong>AWS infrastructure</strong> using EC2, VPC, Security Groups, Route 53, and EFS.</li>
+          <li>Configured <strong>CloudWatch</strong> monitoring and alerting with SLI-based visibility for proactive issue detection.</li>
+          <li>Built <strong>Jenkins and GitLab CI</strong> pipelines with automated tests, and cut manual operations work by <strong>50%</strong> with Bash and cron automation.</li>
         </ul>
         <div class="exp-tech">
-          <span class="exp-tech-tag">AWS</span><span class="exp-tech-tag">EC2</span><span class="exp-tech-tag">Jenkins</span><span class="exp-tech-tag">GitLab CI</span><span class="exp-tech-tag">JBoss</span><span class="exp-tech-tag">HAProxy</span><span class="exp-tech-tag">CloudWatch</span><span class="exp-tech-tag">Bash</span>
+          <span class="exp-tech-tag">AWS</span><span class="exp-tech-tag">EC2</span><span class="exp-tech-tag">VPC</span><span class="exp-tech-tag">Route 53</span><span class="exp-tech-tag">EFS</span><span class="exp-tech-tag">CloudWatch</span><span class="exp-tech-tag">Jenkins</span><span class="exp-tech-tag">GitLab CI</span><span class="exp-tech-tag">Bash</span>
         </div>
       </div>
 
@@ -1075,7 +1093,7 @@
               <rect x="290" y="64" width="68" height="26" rx="6" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="rgba(255,255,255,0.02)"/><text x="324" y="81" text-anchor="middle" fill="#A1A1AA" font-size="7" font-family="Inter">Confluence</text>
               <path d="M260 50 L360 50" stroke="rgba(255,255,255,0.1)" stroke-width="0.8" stroke-dasharray="3 2"/>
               <rect x="360" y="32" width="38" height="36" rx="7" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="rgba(255,255,255,0.02)"/><text x="379" y="46" text-anchor="middle" fill="#A1A1AA" font-size="6.5" font-family="Inter">Cosmos</text><text x="379" y="57" text-anchor="middle" fill="#A1A1AA" font-size="6" font-family="Inter">pgvector</text>
-              <rect x="0" y="0" width="400" height="16" rx="5" fill="rgba(59,130,246,0.04)" stroke="rgba(59,130,246,0.1)" stroke-width="0.5"/><text x="200" y="11" text-anchor="middle" fill="#3B82F6" font-size="6.5" font-family="Inter" font-weight="600">AKS + Langfuse Observability + Azure AD Multi-Tenant</text>
+              <rect x="0" y="0" width="400" height="16" rx="5" fill="rgba(59,130,246,0.04)" stroke="rgba(59,130,246,0.1)" stroke-width="0.5"/><text x="200" y="11" text-anchor="middle" fill="#3B82F6" font-size="6.5" font-family="Inter" font-weight="600">AKS + Langfuse Observability + Entra ID Multi-Tenant</text>
             </svg>
           </div>
         </div>
@@ -1083,33 +1101,21 @@
         <div class="project-case">
           <div class="project-case-row">
             <span class="project-case-label">Problem</span>
-            <div class="project-case-content">FAB needed faster SDLC artifact generation without losing Azure AD governance, auditability, or integration with Jira and Confluence.</div>
+            <div class="project-case-content">FAB needed faster SDLC artifact generation without losing Entra ID governance, auditability, or integration with Jira and Confluence.</div>
           </div>
           <div class="project-case-row">
-            <span class="project-case-label">Solution</span>
-            <div class="project-case-content">
-              <div class="project-tags">
-                <span class="project-tag">Azure OpenAI gpt-4o</span>
-                <span class="project-tag">RAG pgvector</span>
-                <span class="project-tag">FastAPI AKS</span>
-                <span class="project-tag">Jira Confluence</span>
-                <span class="project-tag">Azure AD RBAC</span>
-                <span class="project-tag">React 18</span>
-              </div>
-            </div>
+            <span class="project-case-label">My Work</span>
+            <div class="project-case-content"><ul class="project-work"><li>Architected and shipped the platform on AKS using FastAPI, Azure OpenAI, and pgvector RAG.</li><li>Automated requirements documents, Jira stories, Confluence pages, and BDD feature files.</li><li>Cut the analyst-to-delivery cycle from 3-5 days to under 4 hours.</li></ul></div>
           </div>
           <div class="project-case-row">
-            <span class="project-case-label">Impact</span>
-            <div class="project-case-content">
-              <div class="project-metrics">
-                <span class="project-metric">3-5 days to under 4 hrs</span>
-                <span class="project-metric">6 modules</span>
-                <span class="project-metric">FAB UAE enterprise</span>
-              </div>
-            </div>
+            <span class="project-case-label">Stack</span>
+            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Azure OpenAI</span><span class="project-tag">pgvector RAG</span><span class="project-tag">FastAPI</span><span class="project-tag">AKS</span><span class="project-tag">React</span><span class="project-tag">Jira + Confluence</span><span class="project-tag">Entra ID RBAC</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Scope</span>
+            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">3-5 days to under 4 hrs</span><span class="project-metric">6 modules</span></div></div>
           </div>
         </div>
-        <p style="margin-top:1rem;font-size:0.8rem;">Private enterprise work. Source code is not public.</p>
       </div>
 
       <div class="project-card featured">
@@ -1387,60 +1393,60 @@
   <div class="section-inner reveal">
     <span class="section-label">Tech Stack</span>
     <h2>Tools I work with.</h2>
-    <p class="section-desc">Production-tested technologies across cloud, containers, CI/CD, and AI infrastructure.</p>
+    <p class="section-desc">The tools behind my platform work across AI infrastructure, cloud, security, and delivery.</p>
     <div class="skills-grid">
       <div class="skill-card">
-        <div class="skill-card-title">AWS</div>
+        <div class="skill-card-title">AI and MLOps</div>
         <div class="skill-card-items">
-          <span>EKS</span><span>EC2</span><span>S3 + KMS</span><span>IAM</span><span>RDS / Aurora</span><span>Bedrock</span><span class="dim">Lambda</span><span class="dim">CloudFormation</span><span class="dim">Route 53</span>
+          <span>Argo Workflows</span><span>Argo Events</span><span>GPU Scheduling (H100 / A10G)</span><span>Scale-to-Zero GPU Pools</span><span>Amazon Bedrock</span><span>Azure OpenAI</span><span>RAG + pgvector</span><span class="dim">LangChain</span><span class="dim">Langfuse</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Containers</div>
+        <div class="skill-card-items">
+          <span>Kubernetes</span><span>Helm</span><span>Docker</span><span>Karpenter</span><span>KEDA</span><span class="dim">Kustomize</span><span class="dim">Istio</span><span class="dim">OpenShift</span><span class="dim">Node Affinity, Taints, Tolerations</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-card-title">Azure</div>
         <div class="skill-card-items">
-          <span>AKS</span><span>Azure OpenAI</span><span>Entra ID / MSAL</span><span>Key Vault</span><span>ACR</span><span>Azure DevOps</span><span class="dim">Cosmos DB</span><span class="dim">Blob Storage</span><span class="dim">App Gateway</span>
+          <span>AKS</span><span>Virtual Network</span><span>Application Gateway</span><span>Key Vault</span><span>Entra ID</span><span class="dim">ACR</span><span class="dim">Blob Storage</span><span class="dim">Cosmos DB</span><span class="dim">Azure Monitor</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Kubernetes</div>
+        <div class="skill-card-title">AWS</div>
         <div class="skill-card-items">
-          <span>Kubernetes</span><span>Helm</span><span>Argo CD</span><span>Argo Workflows</span><span>Argo Events</span><span>KEDA</span><span>GPU Scheduling</span><span class="dim">Argo Rollouts</span><span class="dim">Docker</span><span class="dim">Karpenter</span><span class="dim">Kustomize</span><span class="dim">Istio</span>
+          <span>EKS</span><span>EC2</span><span>VPC</span><span>IAM</span><span>S3</span><span>RDS</span><span class="dim">Lambda</span><span class="dim">KMS</span><span class="dim">Route 53</span><span class="dim">ECR</span><span class="dim">CloudWatch</span><span class="dim">Systems Manager</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">IaC</div>
+        <div class="skill-card-title">Infrastructure as Code</div>
         <div class="skill-card-items">
-          <span>Terraform</span><span>Terraform Modules</span><span class="dim">CloudFormation</span><span class="dim">ARM Templates</span><span class="dim">Ansible</span>
+          <span>Terraform</span><span>Terraform Drift Reconciliation</span><span>Azure-to-AWS HA VPN</span><span class="dim">CloudFormation</span><span class="dim">Ansible</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-card-title">CI/CD</div>
         <div class="skill-card-items">
-          <span>Azure DevOps</span><span>GitHub Actions</span><span>GitLab CI</span><span>Jenkins</span><span class="dim">Azure Artifacts</span><span class="dim">cosign / Sigstore</span><span class="dim">Trivy</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">AI & RAG</div>
-        <div class="skill-card-items">
-          <span>Azure OpenAI (gpt-4o)</span><span>pgvector</span><span>RAG pipelines</span><span>Langfuse</span><span>Amazon Bedrock</span><span>MLflow</span><span class="dim">LangChain</span><span class="dim">FAISS</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">Observability</div>
-        <div class="skill-card-items">
-          <span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span><span>SLO / SLI</span><span class="dim">Alertmanager</span><span class="dim">PagerDuty</span><span class="dim">ELK Stack</span>
+          <span>Azure DevOps</span><span>Argo CD</span><span>GitLab CI/CD</span><span>Jenkins</span><span>GitHub Actions</span><span class="dim">Azure Artifacts</span><span class="dim">JFrog Artifactory</span><span class="dim">Nexus</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-card-title">Security</div>
         <div class="skill-card-items">
-          <span>Trivy</span><span>OIDC / IRSA</span><span>HashiCorp Vault</span><span>OPA / Rego</span><span>Gitleaks</span><span class="dim">Semgrep</span><span class="dim">RBAC</span><span class="dim">SOC 2</span>
+          <span>Trivy</span><span>OIDC Workload Identity Federation</span><span>IRSA</span><span>Azure Workload Identity</span><span>HashiCorp Vault</span><span class="dim">SonarQube</span><span class="dim">Snyk</span><span class="dim">OWASP ZAP</span><span class="dim">RBAC, SSO, OAuth 2.0</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Languages</div>
+        <div class="skill-card-title">Observability and SRE</div>
         <div class="skill-card-items">
-          <span>Python 3.12</span><span>Bash / Shell</span><span>FastAPI</span><span>PostgreSQL</span><span class="dim">TypeScript</span><span class="dim">HCL</span><span class="dim">Groovy</span><span class="dim">YAML</span>
+          <span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span><span>SLO / SLI</span><span class="dim">ELK Stack</span><span class="dim">Incident Response</span><span class="dim">Runbooks</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Languages and Data</div>
+        <div class="skill-card-items">
+          <span>Python</span><span>FastAPI</span><span>Bash</span><span>PostgreSQL</span><span class="dim">pytest</span><span class="dim">PowerShell</span><span class="dim">Groovy</span><span class="dim">Alembic</span><span class="dim">DynamoDB</span><span class="dim">Aurora</span><span class="dim">MySQL</span><span class="dim">MongoDB</span>
         </div>
       </div>
     </div>
@@ -1450,7 +1456,7 @@
 <!-- ── CERTIFICATIONS ── -->
 <section id="certifications">
   <div class="section-inner reveal">
-    <span class="section-label">Certifications</span>
+    <span class="section-label">Certifications and Education</span>
     <h2>Credentials.</h2>
     <div class="certs-grid">
       <div class="cert-card">
@@ -1474,6 +1480,13 @@
         </div>
         <span class="cert-badge">2025</span>
       </div>
+      <div class="cert-card">
+        <div class="cert-info">
+          <h4>Bachelor of Technology in Information Technology</h4>
+          <p>Muzaffarpur Institute of Technology, Bihar, India</p>
+        </div>
+        <span class="cert-badge">2018</span>
+      </div>
     </div>
   </div>
 </section>
@@ -1491,20 +1504,20 @@
         <p>Cluster design, Helm charts, RBAC, autoscaling, namespace isolation, and GitOps-ready infrastructure from scratch.</p>
       </div>
       <div class="freelance-card">
-        <h4>AI / RAG Platform Build</h4>
-        <p>FastAPI + Azure OpenAI / AWS Bedrock + pgvector/FAISS RAG pipelines with SSE streaming and cost attribution via Langfuse.</p>
+        <h4>AI & MLOps Platform Build</h4>
+        <p>Argo Workflows training and inference pipelines, GPU pools that scale to zero, and RAG services on FastAPI, Azure OpenAI or Amazon Bedrock, and pgvector.</p>
       </div>
       <div class="freelance-card">
         <h4>Terraform IaC & Cloud Architecture</h4>
-        <p>Multi-cloud (Azure + AWS) hub-spoke networks, modular Terraform, CI-driven plan/apply, and cost-optimised infrastructure.</p>
+        <p>Multi-cloud (Azure + AWS) hub-spoke networks, site-to-site VPN, modular Terraform, CI-driven plan/apply, and cost-optimised infrastructure.</p>
       </div>
       <div class="freelance-card">
         <h4>DevSecOps Pipeline</h4>
-        <p>Shift-left security gates: Trivy, OPA/Rego, Gitleaks, SBOM, cosign image signing, and policy-as-code across GitHub Actions / GitLab CI.</p>
+        <p>Trivy gates, keyless OIDC cloud access, secret scanning, SBOMs, image signing, and policy-as-code across Azure DevOps, GitHub Actions, and GitLab CI.</p>
       </div>
       <div class="freelance-card">
         <h4>Observability & SRE</h4>
-        <p>Prometheus + Grafana + Alertmanager stacks with SLO/SLI recording rules, multi-window burn-rate alerts, and PagerDuty routing.</p>
+        <p>Prometheus + Grafana + Alertmanager stacks with SLO/SLI recording rules, multi-window burn-rate alerts, and runbooks.</p>
       </div>
       <div class="freelance-card">
         <h4>CI/CD & GitOps</h4>
