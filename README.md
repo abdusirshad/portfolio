@@ -15,7 +15,7 @@
 
 ---
 
-This repository hosts my portfolio website (`index.html`, served via GitHub Pages) and my resume. The projects below each live in their **own repository** — every one is runnable and CI-green.
+This repository hosts my portfolio website (static HTML, CSS and JavaScript in `index.html`, `style.css` and `app.js`, served via GitHub Pages) and my resume. The projects below each live in their **own repository** — every one is runnable and CI-green.
 
 ## About
 
@@ -28,6 +28,8 @@ Lead AI Platform & MLOps Engineer with **7+ years** building and operating cloud
 ## Enterprise Projects
 
 Private work, described on the [live site](https://abdusirshad.github.io/portfolio/#projects) (architecture diagrams are private and shared on request): Foundation Model Platform, NUMO SDLC, Next-Best-Action Platform, Credit-Risk Feature Platform, AI Code Review Service, Enterprise LLM Gateway, and Hub-and-Spoke Hybrid Network.
+
+Case study: [Scaling GPU pools to zero on two clouds](https://abdusirshad.github.io/portfolio/case-studies/gpu-scale-to-zero/)
 
 ## Open Source Projects
 

@@ -1,1474 +1,765 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Md. Irshad - Lead AI Platform & MLOps Engineer</title>
-  <meta name="description" content="Lead AI Platform & MLOps Engineer with 7+ years on AWS & Azure. CKA, AZ-104 certified. Kubernetes, Argo Workflows, GPU scheduling, Terraform, DevSecOps." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://abdusirshad.github.io/portfolio" />
-  <meta property="og:title" content="Md. Irshad - Lead AI Platform & MLOps Engineer" />
-  <meta property="og:description" content="7+ years on AWS & Azure. Dual-cloud Foundation Model platform on AKS and EKS, Argo Workflows, Terraform, MLOps & DevSecOps. CKA · AZ-104 certified." />
-  <meta property="og:image" content="https://abdusirshad.github.io/portfolio/og-thumbnail.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Md. Irshad - Lead AI Platform & MLOps Engineer" />
-  <meta name="twitter:description" content="Lead AI Platform & MLOps Engineer. Dual-cloud Foundation Model platform on AKS and EKS, with Argo Workflows, GPU scheduling, Terraform, and DevSecOps for banking and fintech." />
-  <meta name="twitter:image" content="https://abdusirshad.github.io/portfolio/og-thumbnail.png" />
-  <link rel="canonical" href="https://abdusirshad.github.io/portfolio" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #050505;
-      --bg2: #0D0D0D;
-      --card: rgba(255,255,255,0.04);
-      --border: rgba(255,255,255,0.08);
-      --accent: #3B82F6;
-      --accent-hover: #60A5FA;
-      --text: #FFFFFF;
-      --muted: #A1A1AA;
-      --radius: 20px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 12px; left: 12px; z-index: 200;
-      transform: translateY(-140%);
-      padding: 0.55rem 0.8rem;
-      border-radius: 8px;
-      background: #fff;
-      color: #050505;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.82rem;
-      transition: transform 0.2s;
-    }
-    .skip-link:focus { transform: translateY(0); }
-
-    .page-progress {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 160;
-      height: 2px; pointer-events: none;
-    }
-    .page-progress span {
-      display: block; height: 100%; width: 100%;
-      transform: scaleX(0);
-      transform-origin: left;
-      background: linear-gradient(90deg, var(--accent), #34d399);
-      box-shadow: 0 0 18px rgba(59,130,246,0.35);
-    }
-
-    /* ── ANIMATIONS ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-card {
-      opacity: 0;
-      transform: translateY(20px) scale(0.98);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-card.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal, .reveal-card { opacity: 1; transform: none; transition: none; }
-      .cursor { animation: none !important; }
-      .hero-flow { animation: none !important; opacity: 0.85 !important; }
-    }
-
-    /* ── NAVIGATION ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      height: 72px;
-      background: rgba(5,5,5,0.55);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-weight: 700; font-size: 1rem;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500;
-      transition: color 0.3s;
-      letter-spacing: -0.01em;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--text); }
-    .nav-resume {
-      padding: 0.5rem 1.25rem; border-radius: 8px;
-      background: transparent; color: var(--text); font-weight: 500; font-size: 0.8rem;
-      text-decoration: none; transition: color 0.3s;
-      letter-spacing: -0.01em;
-      border: 1px solid rgba(255,255,255,0.15);
-    }
-    .nav-resume:hover { color: var(--text); border-color: rgba(255,255,255,0.4); }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
-    .hamburger span { width: 20px; height: 1.5px; background: var(--text); border-radius: 2px; transition: transform 0.3s; }
-    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .hamburger[aria-expanded="true"] span:nth-child(2) { transform: scaleX(0); }
-    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
-      padding: 120px clamp(1.5rem, 5vw, 4rem) 80px;
-      position: relative; overflow: hidden;
-      text-align: center;
-    }
-    .hero-glow {
-      position: absolute;
-      width: 800px; height: 800px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(59,130,246,0.024) 0%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-    .hero-content {
-      position: relative; z-index: 1;
-      max-width: 800px;
-    }
-    .hero-content h1 {
-      font-size: clamp(2.5rem, 6vw, 4.25rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-    }
-    .hero-role {
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      color: var(--muted);
-      font-weight: 400;
-      margin-bottom: 0.85rem;
-      letter-spacing: -0.01em;
-    }
-    .hero-role strong { color: var(--accent); font-weight: 600; }
-    .hero-current {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 2.25rem;
-      letter-spacing: -0.01em;
-    }
-    .hero-current strong { color: var(--text); font-weight: 600; }
-    .hero-techs {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem;
-      margin-bottom: 3rem;
-    }
-    .hero-tech {
-      padding: 0.4rem 1rem;
-      border-radius: 99px;
-      font-size: 0.8rem; font-weight: 500;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      transition: border-color 0.3s, color 0.3s;
-      letter-spacing: -0.01em;
-    }
-    .hero-tech:hover { border-color: rgba(59,130,246,0.4); color: var(--text); }
-    .hero-flow {
-      display: flex; align-items: center; justify-content: center; gap: 0;
-      margin-bottom: 3rem; opacity: 0.85;
-    }
-    .hero-flow-node {
-      font-size: 0.65rem; font-weight: 500; color: var(--muted);
-      padding: 0.35rem 0.75rem; border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 6px; background: rgba(255,255,255,0.02);
-      font-family: 'JetBrains Mono', monospace;
-      white-space: nowrap;
-    }
-    .hero-flow-arrow {
-      width: 24px; height: 1px; background: rgba(255,255,255,0.15);
-      position: relative;
-    }
-    .hero-flow-arrow::after {
-      content: ''; position: absolute; right: 0; top: -2px;
-      border: 2px solid transparent; border-left: 3px solid rgba(255,255,255,0.2);
-    }
-    @keyframes flowPulse {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 1; }
-    }
-    .hero-flow { animation: flowPulse 4s ease-in-out infinite; }
-    .hero-btns {
-      display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
-    }
-    .btn-primary {
-      padding: 0.75rem 2rem; border-radius: 10px;
-      background: #fff; color: #050505; font-weight: 600; font-size: 0.875rem;
-      text-decoration: none; transition: background 0.3s, transform 0.2s;
-      letter-spacing: -0.01em;
-    }
-    .btn-primary:hover { background: #e4e4e7; transform: translateY(-2px); }
-    .btn-outline {
-      padding: 0.75rem 2rem; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.15); background: transparent;
-      color: var(--text); font-weight: 600; font-size: 0.875rem;
-      text-decoration: none; transition: border-color 0.3s, background 0.3s;
-      letter-spacing: -0.01em;
-    }
-    .btn-outline:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); }
-
-    /* ── SECTIONS ── */
-    section { padding: clamp(80px, 12vw, 140px) clamp(1.5rem, 5vw, 4rem); }
-    .section-inner { max-width: 1100px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.72rem; font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
-    }
-    h2 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-    .section-desc {
-      font-size: 1.05rem; color: var(--muted);
-      max-width: 600px; line-height: 1.7;
-      margin-bottom: 3.5rem;
-    }
-
-    /* ── IMPACT ── */
-    #about {
-      border-top: 1px solid var(--border);
-      background: var(--bg2);
-    }
-    .impact-stats {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0;
-      margin: 2.5rem 0 3rem;
-    }
-    .impact-stat {
-      padding: 0 clamp(1rem, 2vw, 1.75rem);
-      border-right: 1px solid var(--border);
-    }
-    .impact-stat:first-child { padding-left: 0; }
-    .impact-stat:last-child { border-right: none; }
-    .impact-stat-num {
-      font-size: clamp(1.9rem, 3.8vw, 2.75rem); font-weight: 800; white-space: nowrap;
-      color: var(--text);
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 0.4rem;
-    }
-    .impact-stat-label {
-      font-size: 0.72rem; color: var(--muted); font-weight: 500;
-      text-transform: uppercase; letter-spacing: 0.05em;
-    }
-    .impact-stat-note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-top: 0.5rem; }
-    .impact-highlights {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem;
-      padding-top: 2.5rem; border-top: 1px solid var(--border);
-    }
-    .impact-highlight h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
-    .impact-highlight p { font-size: 0.95rem; color: var(--muted); line-height: 1.75; }
-    .impact-highlight strong { color: var(--text); font-weight: 600; }
-
-    /* ── EXPERIENCE ── */
-    #experience {
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      position: relative;
-    }
-    #experience::before {
-      content: '';
-      position: absolute; top: 0; right: 0;
-      width: 500px; height: 500px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(59,130,246,0.04) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .timeline { display: flex; flex-direction: column; gap: 0; }
-    .timeline-card {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--border);
-      border-radius: 0;
-      padding: 3rem 0;
-      transition: none;
-      position: relative;
-    }
-    .timeline-card:last-child { border-bottom: none; }
-    .timeline-card::before {
-      content: '';
-      position: absolute; left: -2rem; top: 3.5rem;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--text);
-      opacity: 0.4;
-      transition: background 0.45s, opacity 0.45s, box-shadow 0.45s, transform 0.45s;
-    }
-    .timeline-card.visible::before {
-      opacity: 1;
-      background: var(--accent);
-      transform: scale(1.25);
-      box-shadow: 0 0 0 6px rgba(59,130,246,0.08), 0 0 24px rgba(59,130,246,0.22);
-    }
-    .exp-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.25rem;
-    }
-    .exp-company {
-      font-size: 1.35rem; font-weight: 800; color: var(--text);
-      letter-spacing: -0.03em;
-    }
-    .exp-company span { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
-    .exp-date {
-      font-size: 0.78rem; color: var(--muted); font-weight: 500;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 0.3rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
-    .exp-role {
-      font-size: 0.9rem; color: var(--muted); font-weight: 500;
-      margin-bottom: 1.25rem;
-    }
-    .exp-metrics {
-      display: flex; gap: 0; flex-wrap: wrap;
-      margin-bottom: 1.5rem; padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .exp-metric {
-      display: flex; flex-direction: column;
-      padding: 0 1.5rem;
-      border-right: 1px solid var(--border);
-    }
-    .exp-metric:first-child { padding-left: 0; }
-    .exp-metric:last-child { border-right: none; }
-    .exp-metric-num {
-      font-size: 1.5rem; font-weight: 800; color: var(--text);
-      letter-spacing: -0.03em; line-height: 1;
-    }
-    .exp-metric-label {
-      font-size: 0.7rem; color: var(--muted); font-weight: 500;
-      margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.03em;
-    }
-    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-    .exp-bullets li {
-      font-size: 0.85rem; color: var(--muted); padding-left: 1.25rem;
-      position: relative; line-height: 1.7;
-    }
-    .exp-bullets li::before {
-      content: '';
-      position: absolute; left: 0; top: 0.65rem;
-      width: 4px; height: 4px; border-radius: 50%;
-      background: var(--muted); opacity: 0.5;
-    }
-    .exp-bullets li strong { color: var(--text); font-weight: 600; }
-    .exp-bullets li code {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
-      background: rgba(59,130,246,0.1); padding: 0.1rem 0.4rem;
-      border-radius: 4px; color: var(--accent);
-    }
-    .exp-tech {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin-top: 1.25rem; padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-    }
-    .exp-tech-tag {
-      padding: 0.25rem 0.6rem; border-radius: 5px;
-      font-size: 0.7rem; font-weight: 500;
-      background: rgba(255,255,255,0.03); color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    /* ── PROJECTS ── */
-    #projects {
-      border-top: 1px solid var(--border);
-      background: var(--bg2);
-    }
-    .projects-label {
-      font-size: 0.7rem; font-weight: 600;
-      color: var(--muted); text-transform: uppercase;
-      letter-spacing: 0.12em; margin-bottom: 1.5rem;
-    }
-    .projects-featured {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1.5rem; margin-bottom: 4rem;
-    }
-    .project-card {
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.25rem;
-      display: flex; flex-direction: column;
-      transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
-      text-decoration: none; color: inherit;
-      box-shadow: 0 0 0 rgba(59,130,246,0);
-    }
-    .project-card:hover {
-      border-color: rgba(59,130,246,0.5);
-      transform: translateY(-6px);
-      box-shadow: 0 25px 80px rgba(59,130,246,0.12), 0 0 0 1px rgba(59,130,246,0.1);
-    }
-    .project-card.featured {
-      border-color: rgba(59,130,246,0.2);
-      background: linear-gradient(180deg, rgba(59,130,246,0.06) 0%, rgba(59,130,246,0.01) 100%);
-      padding: 2.5rem;
-    }
-    .project-badge {
-      display: inline-flex; align-self: flex-start;
-      padding: 0.25rem 0.7rem; border-radius: 99px;
-      font-size: 0.65rem; font-weight: 700;
-      background: rgba(255,255,255,0.06); color: var(--text);
-      letter-spacing: 0.05em; margin-bottom: 1rem;
-      text-transform: uppercase;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .project-metrics {
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-    .project-metric {
-      font-size: 0.72rem; font-weight: 600;
-      color: var(--text); padding: 0.3rem 0.7rem;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 6px;
-    }
-    .project-case {
-      display: grid;
-      gap: 0.9rem;
-      margin-bottom: 1.25rem;
-    }
-    .project-case-row {
-      display: grid;
-      grid-template-columns: 78px 1fr;
-      gap: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid rgba(255,255,255,0.08);
-    }
-    .project-case-row:first-child {
-      padding-top: 0;
-      border-top: none;
-    }
-    .project-case-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.64rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .project-case-content {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .project-case-content strong { color: var(--text); font-weight: 600; }
-    .project-case .project-tags,
-    .project-case .project-metrics { margin-bottom: 0; }
-    .project-card h3 {
-      font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-    .project-card p {
-      font-size: 0.875rem; color: var(--muted); flex: 1;
-      margin-bottom: 1.25rem; line-height: 1.7;
-    }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .project-tag {
-      padding: 0.25rem 0.65rem; border-radius: 6px;
-      font-size: 0.72rem; font-weight: 500;
-      background: rgba(255,255,255,0.04); color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.8rem; color: var(--accent); font-weight: 600;
-      margin-top: auto;
-      transition: gap 0.3s;
-    }
-    .project-card:hover .project-link { gap: 0.7rem; }
-
-    .projects-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .case-study {
-      margin-bottom: 4rem;
-      padding: 2.5rem 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .case-study-header {
-      display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-      gap: 2rem;
-      align-items: start;
-      margin-bottom: 2rem;
-    }
-    .case-study h3 {
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-    }
-    .case-study-header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.75;
-    }
-    .case-study-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--border);
-    }
-    .case-study-panel {
-      background: var(--bg2);
-      padding: 1.35rem;
-    }
-    .case-study-panel span {
-      display: block;
-      margin-bottom: 0.65rem;
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .case-study-panel p {
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.65;
-    }
-
-    /* ── BROWSER MOCKUP ── */
-    .project-card.wide { grid-column: 1 / -1; }
-    .access-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; }
-    .access-btn { padding: 0.45rem 1rem; border: 1px solid rgba(59,130,246,0.45); border-radius: 8px; color: var(--accent-hover); font-size: 0.78rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 0.3s, border-color 0.3s; }
-    .access-btn:hover { background: rgba(59,130,246,0.12); border-color: var(--accent); }
-    .project-work { list-style: none; display: grid; gap: 0.5rem; }
-    .project-work li { padding-left: 1rem; position: relative; }
-    .project-work li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
-    .arch-note { color: var(--muted, #A1A1AA); font-size: 0.9rem; max-width: 640px; margin-bottom: 1.5rem; }
-
-    /* ── SKILLS ── */
-    #skills {
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .skill-card {
-      background: var(--bg);
-      padding: 2rem;
-    }
-    .skill-card-title {
-      font-size: 0.7rem; font-weight: 700;
-      color: var(--muted); text-transform: uppercase;
-      letter-spacing: 0.08em; margin-bottom: 1rem;
-    }
-    .skill-card-items {
-      display: flex; flex-direction: column; gap: 0.4rem;
-    }
-    .skill-card-items span {
-      font-size: 0.85rem; color: var(--text); font-weight: 500;
-      line-height: 1.6;
-    }
-    .skill-card-items span.dim {
-      color: var(--muted); font-weight: 400;
-    }
-
-    /* ── CERTIFICATIONS ── */
-    #certifications {
-      border-top: 1px solid var(--border);
-      background: var(--bg2);
-    }
-    .certs-grid { display: flex; flex-direction: column; gap: 0; }
-    .cert-card {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.5rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .cert-card:last-child { border-bottom: none; }
-    .cert-info h4 {
-      font-size: 1rem; font-weight: 600; margin-bottom: 0.2rem;
-      letter-spacing: -0.01em; color: var(--text);
-    }
-    .cert-info p { font-size: 0.8rem; color: var(--muted); }
-    .cert-badge {
-      font-size: 0.8rem; font-weight: 500;
-      color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* ── FREELANCE ── */
-    #freelance {
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .freelance-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: var(--border);
-    }
-    .freelance-card {
-      background: var(--bg);
-      border: none;
-      border-radius: 0;
-      padding: 2.25rem;
-      transition: background 0.3s;
-    }
-    .freelance-card:hover { background: rgba(59,130,246,0.03); }
-    .freelance-card h4 {
-      font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem;
-      letter-spacing: -0.01em;
-    }
-    .freelance-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
-    .avail-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.4rem 1rem; border-radius: 99px;
-      font-size: 0.78rem; font-weight: 600;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: var(--text); margin-bottom: 2rem;
-    }
-    .avail-badge span {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #34d399; animation: pulse 2s infinite;
-    }
-    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
-
-    /* ── CONTACT ── */
-    #contact {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      background: var(--bg2);
-      padding-top: clamp(120px, 16vw, 220px);
-      padding-bottom: clamp(120px, 16vw, 220px);
-    }
-    #contact h2 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.04em;
-    }
-    .contact-inner { max-width: 600px; margin: 0 auto; }
-    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; }
-    .contact-link {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.75rem 1.5rem; border-radius: 12px;
-      border: 1px solid var(--border); color: var(--text); text-decoration: none;
-      font-weight: 500; font-size: 0.875rem;
-      transition: border-color 0.3s, background 0.3s, transform 0.2s;
-    }
-    .contact-link:hover {
-      border-color: rgba(59,130,246,0.4);
-      background: rgba(59,130,246,0.05);
-      transform: translateY(-2px);
-    }
-    .contact-link svg { width: 18px; height: 18px; }
-
-    /* ── FOOTER ── */
-    footer {
-      text-align: center; padding: 3rem clamp(1.5rem, 5vw, 4rem);
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem; color: var(--muted);
-    }
-    .footer-meta {
-      display: flex; justify-content: center; align-items: center; gap: 1.25rem;
-      margin-bottom: 1.5rem; flex-wrap: wrap;
-      font-size: 0.75rem; color: var(--muted);
-    }
-    .footer-sep {
-      width: 3px; height: 3px; border-radius: 50%;
-      background: rgba(255,255,255,0.2);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { color: var(--accent-hover); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      .impact-stats { grid-template-columns: 1fr; gap: 1.5rem; }
-      .impact-highlights { grid-template-columns: 1fr; gap: 1.75rem; }
-      .impact-stat-num { font-size: 2.5rem; }
-      .impact-stat, .impact-stat:last-child { padding: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
-      .impact-stat:last-child { border-bottom: none; padding-bottom: 0; }
-      .projects-featured { grid-template-columns: 1fr; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .nav-links {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 72px; left: 0; right: 0;
-        gap: 1.25rem;
-        padding: 1.5rem clamp(1.5rem, 5vw, 4rem);
-        border-bottom: 1px solid var(--border);
-        background: rgba(5,5,5,0.94);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
-      }
-      .nav-links.open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-      }
-      .hamburger { display: flex; }
-      .case-study-header { grid-template-columns: 1fr; gap: 1rem; }
-      .case-study-grid { grid-template-columns: 1fr; }
-      .project-case-row { grid-template-columns: 1fr; gap: 0.35rem; }
-      .skills-grid { grid-template-columns: 1fr; }
-      .skill-row { flex-direction: column; gap: 0.75rem; padding: 0.75rem 1rem; }
-      .skill-cat { min-width: unset; }
-      .timeline-card { padding: 2rem 0; }
-      .timeline-card::before { display: none; }
-      .exp-header { flex-direction: column; margin-bottom: 1.25rem; }
-      .exp-metrics { flex-direction: column; gap: 1rem; }
-      .exp-metric { padding: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
-      .exp-metric:last-child { border-bottom: none; padding-bottom: 0; }
-      .freelance-grid { grid-template-columns: 1fr; }
-      .certs-grid { flex-direction: column; }
-      .hero-flow { display: none; }
-    }
-
-    @media (max-width: 480px) {
-      .impact-stats { gap: 1rem; }
-      .hero-techs { gap: 0.5rem; }
-      .freelance-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Focus states */
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md Irshad - Lead AI Platform &amp; MLOps Engineer</title>
+  <meta name="description" content="Lead AI Platform and MLOps Engineer building Kubernetes platforms on Azure and AWS for banking and fintech, with GPU pools that scale to zero.">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://abdusirshad.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdusirshad.github.io/portfolio/">
+  <meta property="og:title" content="Md Irshad - Lead AI Platform &amp; MLOps Engineer">
+  <meta property="og:description" content="Lead AI Platform and MLOps Engineer building Kubernetes platforms on Azure and AWS for banking and fintech, with GPU pools that scale to zero.">
+  <meta property="og:image" content="https://abdusirshad.github.io/portfolio/og-thumbnail.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Irshad, Lead AI Platform and MLOps Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Dark unless the visitor chose light. Set before first paint so the page doesn't flash.
+    (function (root) {
+      var theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      root.dataset.theme = theme === 'light' ? 'light' : 'dark';
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://abdusirshad.github.io/portfolio/", "mainEntity": {"@type": "Person", "name": "Md Irshad", "url": "https://abdusirshad.github.io/portfolio/", "jobTitle": "Lead AI Platform & MLOps Engineer", "worksFor": {"@type": "Organization", "name": "SiriusAI"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Muzaffarpur Institute of Technology"}, "address": {"@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN"}, "knowsAbout": ["AI platforms", "MLOps", "Kubernetes", "Argo Workflows", "GPU scheduling", "Terraform", "DevSecOps"], "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Certified Kubernetes Administrator (CKA)"}, {"@type": "EducationalOccupationalCredential", "name": "Azure Administrator Associate (AZ-104)"}, {"@type": "EducationalOccupationalCredential", "name": "Azure Fundamentals (AZ-900)"}], "sameAs": ["https://github.com/abdusirshad", "https://linkedin.com/in/md-irshad-devops"]}}</script>
 </head>
 <body>
-<a href="#about" class="skip-link">Skip to content</a>
-<div class="page-progress" aria-hidden="true"><span></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page-progress" aria-hidden="true"></div>
 
-<!-- ── NAVIGATION ── -->
-<nav aria-label="Primary">
-  <a href="#hero" class="nav-logo">Md. Irshad</a>
-  <ul class="nav-links" id="primary-menu">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="MD_Irshad_Resume.pdf" download="MD_Irshad_Resume.pdf" class="nav-resume">Resume &rarr;</a>
-  <button class="hamburger" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="primary-menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+  <header class="site-header">
+    <a class="nav-logo" href="#main">Md. Irshad</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="nav-resume" href="MD_Irshad_Resume.pdf" download>Resume &rarr;</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-content">
-    <h1>Building AI Platforms<br>across Azure and AWS.</h1>
-    <p class="hero-role"><strong>Lead AI Platform & MLOps Engineer</strong> - 7+ years building and operating cloud infrastructure for banking and fintech.</p>
-    <p class="hero-current">Currently at <strong>SiriusAI</strong>, where I architected and own a dual-cloud <strong>Foundation Model platform</strong> on AKS and EKS.</p>
-    <div class="hero-techs">
-      <span class="hero-tech">Kubernetes</span>
-      <span class="hero-tech">Argo Workflows</span>
-      <span class="hero-tech">GPU Scheduling</span>
-      <span class="hero-tech">Terraform</span>
-      <span class="hero-tech">Amazon Bedrock</span>
-      <span class="hero-tech">Azure OpenAI</span>
-      <span class="hero-tech">RAG Pipelines</span>
-      <span class="hero-tech">DevSecOps</span>
-    </div>
-    <div class="hero-flow">
-      <span class="hero-flow-node">Azure DevOps</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">Trivy</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">ACR / ECR</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">AKS / EKS</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">Argo Workflows</span><span class="hero-flow-arrow"></span>
-      <span class="hero-flow-node">GPU Pools</span>
-    </div>
-    <div class="hero-btns">
-      <a href="#projects" class="btn-primary">View Projects</a>
-      <a href="MD_Irshad_Resume.pdf" download class="btn-outline">Download Resume</a>
-    </div>
-  </div>
-</section>
+  <main id="main">
+    <!-- ── HERO ── -->
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <h1 id="hero-title">I build and run AI platforms for banking and fintech.</h1>
+        <p class="hero-role"><strong>Lead AI Platform &amp; MLOps Engineer</strong> with 7+ years building and operating cloud infrastructure.</p>
+        <p class="hero-current">Currently at <strong>SiriusAI</strong>, where I architected and own a dual-cloud <strong>Foundation Model platform</strong> on AKS and EKS.</p>
+        <div class="hero-techs">
+          <span class="hero-tech">Kubernetes</span>
+          <span class="hero-tech">Argo Workflows</span>
+          <span class="hero-tech">GPU Scheduling</span>
+          <span class="hero-tech">Terraform</span>
+          <span class="hero-tech">Amazon Bedrock</span>
+          <span class="hero-tech">Azure OpenAI</span>
+          <span class="hero-tech">RAG Pipelines</span>
+          <span class="hero-tech">DevSecOps</span>
+        </div>
+        <div class="hero-flow" role="img" aria-label="Delivery path: Azure DevOps, Trivy, ACR or ECR, AKS or EKS, Argo Workflows, GPU pools">
+          <span class="hero-flow-node">Azure DevOps</span><span class="hero-flow-arrow"></span>
+          <span class="hero-flow-node">Trivy</span><span class="hero-flow-arrow"></span>
+          <span class="hero-flow-node">ACR / ECR</span><span class="hero-flow-arrow"></span>
+          <span class="hero-flow-node">AKS / EKS</span><span class="hero-flow-arrow"></span>
+          <span class="hero-flow-node">Argo Workflows</span><span class="hero-flow-arrow"></span>
+          <span class="hero-flow-node">GPU Pools</span>
+        </div>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="MD_Irshad_Resume.pdf" download class="btn-outline">Download Resume</a>
+        </div>
+      </div>
 
-<!-- ── ABOUT / IMPACT ── -->
-<section id="about">
-  <div class="section-inner reveal">
-    <span class="section-label">Selected Impact</span>
-    <h2>Engineering infrastructure that ships AI to production.</h2>
-    <div class="impact-stats">
-      <div class="impact-stat">
-        <div class="impact-stat-num">&lt; 4 hrs</div>
-        <div class="impact-stat-label">Analyst-to-Delivery Cycle</div>
-        <div class="impact-stat-note">NUMO SDLC, down from 3-5 days</div>
-      </div>
-      <div class="impact-stat">
-        <div class="impact-stat-num">53</div>
-        <div class="impact-stat-label">Security-Gated Pipelines</div>
-        <div class="impact-stat-note">Trivy HIGH/CRITICAL gates at SiriusAI</div>
-      </div>
-      <div class="impact-stat">
-        <div class="impact-stat-num">$200K+</div>
-        <div class="impact-stat-label">Saved Per Year</div>
-        <div class="impact-stat-note">EKS on Spot and S3 lifecycle rules at Biz2Credit</div>
-      </div>
-      <div class="impact-stat">
-        <div class="impact-stat-num">99.99%</div>
-        <div class="impact-stat-label">Availability SLA Met</div>
-        <div class="impact-stat-note">Three-region AWS platform at Biz2Credit</div>
-      </div>
-    </div>
-    <div class="impact-highlights">
-      <div class="impact-highlight">
-        <h3>AI Platforms</h3>
-        <p>Architect and owner of the <strong>Foundation Model platform</strong>: 25 Argo WorkflowTemplates across AKS and EKS, with GPU pools that scale to zero.</p>
-      </div>
-      <div class="impact-highlight">
-        <h3>Security and Delivery</h3>
-        <p>Removed long-lived cloud credentials from CI/CD with <strong>OIDC federation</strong>, and gave pods keyless access through IRSA and Azure Workload Identity.</p>
-      </div>
-      <div class="impact-highlight">
-        <h3>Leadership</h3>
-        <p>Lead <strong>four engineers</strong>, set the platform roadmap, and led a four-week Azure tenant migration with zero downtime or data loss.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── EXPERIENCE ── -->
-<section id="experience">
-  <div class="section-inner reveal">
-    <span class="section-label">Experience</span>
-    <h2>Where I've worked.</h2>
-    <p class="section-desc">Building production-grade platforms for enterprise banking, fintech, and regulated environments.</p>
-    <div class="timeline" style="padding-left:2rem;border-left:1px solid var(--border)">
-
-      <div class="timeline-card">
-        <div class="exp-header">
+      <section class="pool" id="gpu-pool" aria-labelledby="pool-title">
+        <div class="pool-head">
           <div>
-            <div class="exp-company">SiriusAI <span>- Cloud-Native Enterprise AI Platform Company</span></div>
-            <div class="exp-role">Lead AI Platform & MLOps Engineer</div>
+            <h2 id="pool-title">How a GPU pool scales to zero</h2>
+            <p>GPU nodes exist only while a job needs them. This is a simplified illustration with an example of four nodes, not live data.</p>
           </div>
-          <span class="exp-date">Oct 2025 - Present</span>
+          <div class="pool-controls" role="group" aria-label="Illustration controls">
+            <button class="btn" id="pool-prev" type="button">Previous</button>
+            <button class="btn" id="pool-play" type="button">Play</button>
+            <button class="btn" id="pool-next" type="button">Next</button>
+          </div>
         </div>
-        <div class="exp-metrics">
-          <div class="exp-metric"><span class="exp-metric-num">25</span><span class="exp-metric-label">Argo WorkflowTemplates</span></div>
-          <div class="exp-metric"><span class="exp-metric-num">53</span><span class="exp-metric-label">Pipelines with Trivy Gates</span></div>
-          <div class="exp-metric"><span class="exp-metric-num">&lt;4 hrs</span><span class="exp-metric-label">Delivery Cycle, from 3-5 Days</span></div>
-          <div class="exp-metric"><span class="exp-metric-num">4 wks</span><span class="exp-metric-label">Azure Tenant Migration</span></div>
+        <div class="pool-body">
+          <div class="pool-stage">
+            <ul class="pool-nodes" aria-label="GPU nodes">
+              <li data-state="off"><b>GPU 1</b><span>off</span></li>
+              <li data-state="off"><b>GPU 2</b><span>off</span></li>
+              <li data-state="off"><b>GPU 3</b><span>off</span></li>
+              <li data-state="off"><b>GPU 4</b><span>off</span></li>
+            </ul>
+            <p class="pool-status" id="pool-status" aria-atomic="true"><strong>No jobs, no GPU nodes</strong><span>The pool sits at zero until something needs it.</span></p>
+          </div>
+          <ol class="pool-steps">
+            <li><button type="button" aria-current="step">No jobs, no GPU nodes</button></li>
+            <li><button type="button">A training job is created</button></li>
+            <li><button type="button">GPU nodes are added</button></li>
+            <li><button type="button">The job runs</button></li>
+            <li><button type="button">The job ends, then a safety check</button></li>
+            <li><button type="button">The pool returns to zero</button></li>
+          </ol>
         </div>
-        <ul class="exp-bullets">
-          <li><strong>Technical leadership:</strong> Set the platform roadmap and release standards, mentor engineers on deployment design, and lead architecture reviews with First Abu Dhabi Bank.</li>
-          <li><strong>Foundation Model platform:</strong> Architected and own a single-tenant, cloud-portable platform on <strong>AKS and EKS</strong> to pre-train, evaluate, and serve a customer-behaviour foundation model across four environments (Azure and AWS dev/UAT).</li>
-          <li>Authored ADRs establishing one platform-independent Argo template set for both clouds, replacing two diverged trees. Built <strong>25 Argo WorkflowTemplates</strong> across four pluggable model architectures and three products.</li>
-          <li>Designed the backend-to-runtime Argo contract: four parameters, one base64-encoded JSON config, and no secrets.</li>
-          <li>Built a <strong>GPU node-pool autoscaler</strong> driven by a five-minute CronWorkflow and job create/finish events; an admission planner scales pools to zero behind an in-use safety check. Scheduled H100 (AKS) and A10G (EKS) jobs across Karpenter, EKS node group, and AKS agent pool label schemes using node affinity and GPU tolerations.</li>
-          <li><strong>airev production-readiness review product:</strong> Designed and shipped an internal LLM-based product, delivered as a CLI and pytest plugin with an async submit/poll client, that reviews repositories across <strong>13 engineering dimensions</strong>, including secrets, CVEs, LLM-call resilience, observability, and ML/data trustworthiness.</li>
-          <li>Split the airev client from its engine and prompts so the wheel, published to a private Azure Artifacts feed, contains no internal IP. Deployed it on AKS behind a private App Gateway frontend with least-privilege RBAC, and added a CI stage where airev scans its own repository and emails the report.</li>
-          <li><strong>Fulcrum credit-risk scorecard platform:</strong> Built the batch platform on AKS with five Argo WorkflowTemplates, a VPN-scoped HTTP API over five modules, and a dedicated node pool. Added LLM Gateway authentication for Bedrock calls routed by model ID and fixed a prompt-block flattening bug that had disabled prompt caching.</li>
-          <li><strong>NUMO SDLC:</strong> Architected and shipped an AI delivery platform for First Abu Dhabi Bank using FastAPI, Azure OpenAI, and pgvector RAG. Automated requirements documents, Jira stories, Confluence pages, and BDD feature files, cutting the analyst-to-delivery cycle from <strong>3-5 days to under 4 hours</strong>.</li>
-          <li><strong>Cloud infrastructure:</strong> Sole author of the organization's Terraform estate, covering Azure (hub/spoke VNet, AKS, App Gateway, Key Vault, private PostgreSQL) and an AWS replica (VPC, EKS, SES, Bedrock, Client VPN).</li>
-          <li>Codified a high-availability, dual-tunnel Azure-to-AWS site-to-site VPN with monitoring and alerting. Upgraded the AKS control plane and reconciled live-cluster drift that had disabled workload identity and removed node-pool upgrade settings.</li>
-          <li><strong>Supply-chain security:</strong> Enforced blocking Trivy HIGH/CRITICAL gates across <strong>53 Azure DevOps pipelines</strong>. Traced each CVE from image layer to the originating Dockerfile instruction and fixed findings at source. Automated ACR/ECR image cleanup.</li>
-          <li>Eliminated long-lived cloud credentials from CI/CD through <strong>OIDC workload identity federation</strong>, with keyless pod access using <strong>IRSA</strong> on EKS and Azure Workload Identity on AKS.</li>
-          <li>Led a <strong>four-week Azure tenant migration</strong> from India to the US, rebuilding networking, identity, AKS, and CI/CD pipelines with zero downtime or data loss.</li>
-          <li>Set up <strong>Prometheus and Grafana</strong> from scratch on AKS, with custom dashboards and alerting rules for cluster, pod, and application metrics.</li>
-        </ul>
-        <div class="exp-tech">
-          <span class="exp-tech-tag">AKS</span><span class="exp-tech-tag">EKS</span><span class="exp-tech-tag">Argo Workflows</span><span class="exp-tech-tag">NVIDIA GPU</span><span class="exp-tech-tag">Terraform</span><span class="exp-tech-tag">Helm</span><span class="exp-tech-tag">Azure OpenAI</span><span class="exp-tech-tag">Amazon Bedrock</span><span class="exp-tech-tag">pgvector</span><span class="exp-tech-tag">FastAPI</span><span class="exp-tech-tag">Azure DevOps</span><span class="exp-tech-tag">Trivy</span><span class="exp-tech-tag">Prometheus</span><span class="exp-tech-tag">Grafana</span>
-        </div>
-      </div>
+      </section>
+    </section>
 
-      <div class="timeline-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-company">Biz2Credit <span>- SaaS-Based Global Fintech</span></div>
-            <div class="exp-role">Senior DevOps Engineer</div>
+    <!-- ── ABOUT / IMPACT ── -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-inner">
+        <p class="section-label">Selected Impact</p>
+        <h2 id="about-title">Engineering infrastructure that ships AI to production.</h2>
+        <div class="impact-stats">
+          <div class="impact-stat">
+            <div class="impact-stat-num">&lt; 4 hrs</div>
+            <div class="impact-stat-label">Analyst-to-Delivery Cycle</div>
+            <div class="impact-stat-note">NUMO SDLC, down from 3-5 days</div>
           </div>
-          <span class="exp-date">Oct 2021 - Sep 2025</span>
+          <div class="impact-stat">
+            <div class="impact-stat-num">53</div>
+            <div class="impact-stat-label">Security-Gated Pipelines</div>
+            <div class="impact-stat-note">Trivy HIGH/CRITICAL gates at SiriusAI</div>
+          </div>
+          <div class="impact-stat">
+            <div class="impact-stat-num">$200K+</div>
+            <div class="impact-stat-label">Saved Per Year</div>
+            <div class="impact-stat-note">EKS on Spot and S3 lifecycle rules at Biz2Credit</div>
+          </div>
+          <div class="impact-stat">
+            <div class="impact-stat-num">99.99%</div>
+            <div class="impact-stat-label">Availability SLA Met</div>
+            <div class="impact-stat-note">Three-region AWS platform at Biz2Credit</div>
+          </div>
         </div>
-        <div class="exp-metrics">
-          <div class="exp-metric"><span class="exp-metric-num">$200K+</span><span class="exp-metric-label">Annual Savings</span></div>
-          <div class="exp-metric"><span class="exp-metric-num">99.99%</span><span class="exp-metric-label">Availability SLA</span></div>
-          <div class="exp-metric"><span class="exp-metric-num">750+</span><span class="exp-metric-label">Linux Servers</span></div>
-          <div class="exp-metric"><span class="exp-metric-num">40%</span><span class="exp-metric-label">Lower MTTR</span></div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Designed <strong>AWS infrastructure across three regions</strong> for fintech applications processing <strong>10,000+ loan transactions daily</strong>, meeting a <strong>99.99% availability SLA</strong>.</li>
-          <li>Saved more than <strong>$200,000 annually</strong> by scaling EKS on Spot Instances with Karpenter and applying S3 lifecycle policies, cutting compute costs 30-40% and storage costs 25%.</li>
-          <li>Migrated <strong>40+ services</strong> to AWS, cutting infrastructure provisioning from <strong>3 days to 2 hours</strong>. Onboarded 10+ engineering teams and reduced release-related incidents by 30%.</li>
-          <li>Operated EKS clusters hosting <strong>50+ microservices</strong> with zero-downtime upgrades. Accelerated delivery by 40% across 10+ teams using parallel CI jobs and quality gates.</li>
-          <li>Built a <strong>GitOps workflow</strong> with GitLab CI and Argo CD to sync Kubernetes manifests into EKS, replacing manual kubectl and Helm deployments with auditable releases and automated drift detection.</li>
-          <li>Standardized dev, staging, and production environments for <strong>30+ microservices</strong> with Terraform and CloudFormation, reducing manual setup time by <strong>90%</strong>.</li>
-          <li>Administered <strong>self-managed GitLab</strong> for 10+ engineering teams, covering namespace design, role-based access, protected branches, mandatory merge request approvals, and Entra ID SSO.</li>
-          <li>Automated patching across <strong>750+ Linux servers</strong> with Ansible and saved 20+ hours per week with Python and Bash. Directed incident response, cutting mean time to recovery by <strong>40%</strong>.</li>
-          <li>Hardened security with AWS IAM, KMS, Systems Manager, and certificate rotation, mitigating <strong>100+ vulnerabilities</strong>. Established 60-day backup retention for <strong>15+ production RDS databases</strong> with scheduled recovery testing.</li>
-        </ul>
-        <div class="exp-tech">
-          <span class="exp-tech-tag">AWS</span><span class="exp-tech-tag">EKS</span><span class="exp-tech-tag">Terraform</span><span class="exp-tech-tag">CloudFormation</span><span class="exp-tech-tag">Argo CD</span><span class="exp-tech-tag">GitLab CI</span><span class="exp-tech-tag">Jenkins</span><span class="exp-tech-tag">Karpenter</span><span class="exp-tech-tag">Ansible</span><span class="exp-tech-tag">Helm</span><span class="exp-tech-tag">Python</span>
+        <div class="impact-highlights">
+          <div class="impact-highlight">
+            <h3>AI Platforms</h3>
+            <p>Architect and owner of the <strong>Foundation Model platform</strong>: 25 Argo WorkflowTemplates across AKS and EKS, with GPU pools that scale to zero.</p>
+          </div>
+          <div class="impact-highlight">
+            <h3>Security and Delivery</h3>
+            <p>Blocking <strong>Trivy scans</strong> stop high and critical findings, which I fix at source. Pods get keyless cloud access through IRSA and Azure Workload Identity.</p>
+          </div>
+          <div class="impact-highlight">
+            <h3>Leadership</h3>
+            <p>Lead <strong>four engineers</strong>, set the platform roadmap, and led a four-week Azure tenant migration with zero downtime or data loss.</p>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="timeline-card">
-        <div class="exp-header">
-          <div>
-            <div class="exp-company">Tata Consultancy Services <span>- Global IT Services</span></div>
-            <div class="exp-role">DevOps Engineer</div>
-          </div>
-          <span class="exp-date">Feb 2019 - Sep 2021</span>
-        </div>
-        <div class="exp-metrics">
-          <div class="exp-metric"><span class="exp-metric-num">1st</span><span class="exp-metric-label">Client BaNCS Deployment on AWS</span></div>
-          <div class="exp-metric"><span class="exp-metric-num">50%</span><span class="exp-metric-label">Manual Effort Reduced</span></div>
-        </div>
-        <ul class="exp-bullets">
-          <li>Led a financial client's first AWS deployment of the <strong>BaNCS core banking system</strong>, with load balancing and reverse proxies for horizontal scaling.</li>
-          <li>Architected secure, highly available <strong>AWS infrastructure</strong> using EC2, VPC, Security Groups, Route 53, and EFS.</li>
-          <li>Configured <strong>CloudWatch</strong> monitoring and alerting with SLI-based visibility for proactive issue detection.</li>
-          <li>Built <strong>Jenkins and GitLab CI</strong> pipelines with automated tests, and cut manual operations work by <strong>50%</strong> with Bash and cron automation.</li>
-        </ul>
-        <div class="exp-tech">
-          <span class="exp-tech-tag">AWS</span><span class="exp-tech-tag">EC2</span><span class="exp-tech-tag">VPC</span><span class="exp-tech-tag">Route 53</span><span class="exp-tech-tag">EFS</span><span class="exp-tech-tag">CloudWatch</span><span class="exp-tech-tag">Jenkins</span><span class="exp-tech-tag">GitLab CI</span><span class="exp-tech-tag">Bash</span>
-        </div>
-      </div>
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="section-inner">
+        <p class="section-label">Experience</p>
+        <h2 id="experience-title">Where I've worked.</h2>
+        <p class="section-desc">Building production-grade platforms for enterprise banking, fintech, and regulated environments.</p>
+        <div class="timeline">
 
-    </div>
-  </div>
-</section>
+          <div class="timeline-card">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-company">SiriusAI <span>- Cloud-Native Enterprise AI Platform Company</span></h3>
+                <div class="exp-role">Lead AI Platform &amp; MLOps Engineer</div>
+              </div>
+              <span class="exp-date">Oct 2025 - Present</span>
+            </div>
+            <div class="exp-metrics">
+              <div class="exp-metric"><span class="exp-metric-num">25</span><span class="exp-metric-label">Argo WorkflowTemplates</span></div>
+              <div class="exp-metric"><span class="exp-metric-num">53</span><span class="exp-metric-label">Pipelines with Trivy Gates</span></div>
+              <div class="exp-metric"><span class="exp-metric-num">&lt;4 hrs</span><span class="exp-metric-label">Delivery Cycle, from 3-5 Days</span></div>
+              <div class="exp-metric"><span class="exp-metric-num">4 wks</span><span class="exp-metric-label">Azure Tenant Migration</span></div>
+            </div>
+            <ul class="exp-bullets">
+              <li><strong>Technical leadership:</strong> Lead four engineers. Set the platform roadmap and release standards, mentor on deployment design, and lead architecture reviews with First Abu Dhabi Bank.</li>
+              <li><strong>Foundation Model platform:</strong> Architected and own a single-tenant, cloud-portable platform on <strong>AKS and EKS</strong> to pre-train, evaluate, and serve a customer-behaviour foundation model across four environments (Azure and AWS dev/UAT).</li>
+              <li>Authored ADRs establishing one platform-independent Argo template set for both clouds, replacing two diverged trees. Built <strong>25 Argo WorkflowTemplates</strong> across four pluggable model architectures and three products.</li>
+              <li>Designed the backend-to-runtime Argo contract: four parameters, one base64-encoded JSON config, and no secrets.</li>
+              <li>Built a <strong>GPU node-pool autoscaler</strong> driven by a five-minute CronWorkflow and job create/finish events; an admission planner scales pools to zero behind an in-use safety check. Scheduled H100 (AKS) and A10G (EKS) jobs across Karpenter, EKS node group, and AKS agent pool label schemes using node affinity and GPU tolerations.</li>
+              <li><strong>airev production-readiness review product:</strong> Designed and shipped an internal LLM-based product, delivered as a CLI and pytest plugin with an async submit/poll client, that reviews repositories across <strong>13 engineering dimensions</strong>, including secrets, CVEs, LLM-call resilience, observability, and ML/data trustworthiness.</li>
+              <li>Split the airev client from its engine and prompts so the wheel, published to a private Azure Artifacts feed, contains no internal IP. Deployed it on AKS behind a private App Gateway frontend with least-privilege RBAC, and added a CI stage where airev scans its own repository and emails the report.</li>
+              <li><strong>Fulcrum credit-risk scorecard platform:</strong> Built the batch platform on AKS with five Argo WorkflowTemplates, a VPN-scoped HTTP API over five modules, and a dedicated node pool. Added LLM Gateway authentication for Bedrock calls routed by model ID and fixed a prompt-block flattening bug that had disabled prompt caching.</li>
+              <li><strong>NUMO SDLC:</strong> Architected and shipped an AI delivery platform for First Abu Dhabi Bank using FastAPI, Azure OpenAI, and pgvector RAG. Automated requirements documents, Jira stories, Confluence pages, and BDD feature files, cutting the analyst-to-delivery cycle from <strong>3-5 days to under 4 hours</strong>.</li>
+              <li><strong>Cloud infrastructure:</strong> Sole author of the organization's Terraform estate, covering Azure (hub/spoke VNet, AKS, App Gateway, Key Vault, private PostgreSQL) and an AWS replica (VPC, EKS, SES, Bedrock, Client VPN).</li>
+              <li>Codified a high-availability, dual-tunnel Azure-to-AWS site-to-site VPN with monitoring and alerting. Upgraded the AKS control plane and reconciled live-cluster drift that had disabled workload identity and removed node-pool upgrade settings.</li>
+              <li><strong>Supply-chain security:</strong> Enforced blocking Trivy HIGH/CRITICAL gates across <strong>53 Azure DevOps pipelines</strong>. Traced each CVE from image layer to the originating Dockerfile instruction and fixed findings at source. Automated ACR/ECR image cleanup.</li>
+              <li>Set up keyless pod access using <strong>IRSA</strong> on EKS and <strong>Azure Workload Identity</strong> on AKS.</li>
+              <li>Led a <strong>four-week Azure tenant migration</strong> from India to the US, rebuilding networking, identity, AKS, and CI/CD pipelines with zero downtime or data loss.</li>
+              <li>Set up <strong>Prometheus and Grafana</strong> from scratch on AKS, with custom dashboards and alerting rules for cluster, pod, and application metrics.</li>
+            </ul>
+            <div class="exp-tech">
+              <span class="exp-tech-tag">AKS</span><span class="exp-tech-tag">EKS</span><span class="exp-tech-tag">Argo Workflows</span><span class="exp-tech-tag">NVIDIA GPU</span><span class="exp-tech-tag">Terraform</span><span class="exp-tech-tag">Helm</span><span class="exp-tech-tag">Azure OpenAI</span><span class="exp-tech-tag">Amazon Bedrock</span><span class="exp-tech-tag">pgvector</span><span class="exp-tech-tag">FastAPI</span><span class="exp-tech-tag">Azure DevOps</span><span class="exp-tech-tag">Trivy</span><span class="exp-tech-tag">Prometheus</span><span class="exp-tech-tag">Grafana</span>
+            </div>
+          </div>
 
-<!-- ── PROJECTS ── -->
-<section id="projects">
-  <div class="section-inner reveal">
-    <span class="section-label">Projects</span>
-    <h2>What I've built.</h2>
-    <p class="section-desc">Enterprise AI platforms and open-source infrastructure showcasing real-world patterns.</p>
+          <div class="timeline-card">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-company">Biz2Credit <span>- SaaS-Based Global Fintech</span></h3>
+                <div class="exp-role">Senior DevOps Engineer</div>
+              </div>
+              <span class="exp-date">Oct 2021 - Sep 2025</span>
+            </div>
+            <div class="exp-metrics">
+              <div class="exp-metric"><span class="exp-metric-num">$200K+</span><span class="exp-metric-label">Annual Savings</span></div>
+              <div class="exp-metric"><span class="exp-metric-num">99.99%</span><span class="exp-metric-label">Availability SLA</span></div>
+              <div class="exp-metric"><span class="exp-metric-num">750+</span><span class="exp-metric-label">Linux Servers</span></div>
+              <div class="exp-metric"><span class="exp-metric-num">40%</span><span class="exp-metric-label">Lower MTTR</span></div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Designed <strong>AWS infrastructure across three regions</strong> for fintech applications processing <strong>10,000+ loan transactions daily</strong>, meeting a <strong>99.99% availability SLA</strong>.</li>
+              <li>Saved more than <strong>$200,000 annually</strong> by scaling EKS on Spot Instances with Karpenter and applying S3 lifecycle policies, cutting compute costs 30-40% and storage costs 25%.</li>
+              <li>Migrated <strong>40+ services</strong> to AWS, cutting infrastructure provisioning from <strong>3 days to 2 hours</strong>. Onboarded 10+ engineering teams and reduced release-related incidents by 30%.</li>
+              <li>Operated EKS clusters hosting <strong>50+ microservices</strong> with zero-downtime upgrades. Accelerated delivery by 40% across 10+ teams using parallel CI jobs and quality gates.</li>
+              <li>Built a <strong>GitOps workflow</strong> with GitLab CI and Argo CD to sync Kubernetes manifests into EKS, replacing manual kubectl and Helm deployments with auditable releases and automated drift detection.</li>
+              <li>Standardized dev, staging, and production environments for <strong>30+ microservices</strong> with Terraform and CloudFormation, reducing manual setup time by <strong>90%</strong>.</li>
+              <li>Administered <strong>self-managed GitLab</strong> for 10+ engineering teams, covering namespace design, role-based access, protected branches, mandatory merge request approvals, and Entra ID SSO.</li>
+              <li>Automated patching across <strong>750+ Linux servers</strong> with Ansible and saved 20+ hours per week with Python and Bash. Directed incident response, cutting mean time to recovery by <strong>40%</strong>.</li>
+              <li>Hardened security with AWS IAM, KMS, Systems Manager, and certificate rotation, mitigating <strong>100+ vulnerabilities</strong>. Established 60-day backup retention for <strong>15+ production RDS databases</strong> with scheduled recovery testing.</li>
+            </ul>
+            <div class="exp-tech">
+              <span class="exp-tech-tag">AWS</span><span class="exp-tech-tag">EKS</span><span class="exp-tech-tag">Terraform</span><span class="exp-tech-tag">CloudFormation</span><span class="exp-tech-tag">Argo CD</span><span class="exp-tech-tag">GitLab CI</span><span class="exp-tech-tag">Jenkins</span><span class="exp-tech-tag">Karpenter</span><span class="exp-tech-tag">Ansible</span><span class="exp-tech-tag">Helm</span><span class="exp-tech-tag">Python</span>
+            </div>
+          </div>
 
-    <div class="projects-label">Enterprise Projects</div>
-    <p class="arch-note">Private enterprise work, so the source code is not public. Architecture diagrams are private and shared only with approved requests.</p>
-    <div class="projects-featured">
+          <div class="timeline-card">
+            <div class="exp-header">
+              <div>
+                <h3 class="exp-company">Tata Consultancy Services <span>- Global IT Services</span></h3>
+                <div class="exp-role">DevOps Engineer</div>
+              </div>
+              <span class="exp-date">Feb 2019 - Sep 2021</span>
+            </div>
+            <div class="exp-metrics">
+              <div class="exp-metric"><span class="exp-metric-num">1st</span><span class="exp-metric-label">Client BaNCS Deployment on AWS</span></div>
+              <div class="exp-metric"><span class="exp-metric-num">50%</span><span class="exp-metric-label">Manual Effort Reduced</span></div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Led a financial client's first AWS deployment of the <strong>BaNCS core banking system</strong>, with load balancing and reverse proxies for horizontal scaling.</li>
+              <li>Architected secure, highly available <strong>AWS infrastructure</strong> using EC2, VPC, Security Groups, Route 53, and EFS.</li>
+              <li>Configured <strong>CloudWatch</strong> monitoring and alerting with SLI-based visibility for proactive issue detection.</li>
+              <li>Built <strong>Jenkins and GitLab CI</strong> pipelines with automated tests, and cut manual operations work by <strong>50%</strong> with Bash and cron automation.</li>
+            </ul>
+            <div class="exp-tech">
+              <span class="exp-tech-tag">AWS</span><span class="exp-tech-tag">EC2</span><span class="exp-tech-tag">VPC</span><span class="exp-tech-tag">Route 53</span><span class="exp-tech-tag">EFS</span><span class="exp-tech-tag">CloudWatch</span><span class="exp-tech-tag">Jenkins</span><span class="exp-tech-tag">GitLab CI</span><span class="exp-tech-tag">Bash</span>
+            </div>
+          </div>
 
-      <div class="project-card featured wide">
-        <span class="project-badge">DUAL-CLOUD</span>
-        <h3>Foundation Model Platform</h3>
-        <div class="project-case">
-          <div class="project-case-row">
-            <span class="project-case-label">Problem</span>
-            <div class="project-case-content">Training, evaluating, and serving a customer-behaviour foundation model on two clouds had led to two diverged sets of workflow templates.</div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">My Work</span>
-            <div class="project-case-content"><ul class="project-work"><li>Architected and own the platform on AKS and EKS, and recorded the move to one shared Argo template set in ADRs.</li><li>Built 25 Argo WorkflowTemplates across four model architectures and three products.</li><li>Built a GPU node-pool autoscaler that scales pools to zero behind an in-use safety check.</li><li>Added reconciliation that closes runs lost to OOM kills, evictions, node loss, or shutdown.</li></ul></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Stack</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS + EKS</span><span class="project-tag">Argo Workflows</span><span class="project-tag">H100 / A10G GPUs</span><span class="project-tag">Terraform</span><span class="project-tag">Helm</span><span class="project-tag">FastAPI</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Scope</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">25 WorkflowTemplates</span><span class="project-metric">4 environments</span><span class="project-metric">4 model architectures</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Design</span>
-            <div class="project-case-content access-row"><span>Architecture diagrams are private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Foundation%20Model%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Foundation%20Model%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Foundation Model Platform architecture">Request Access</a></div>
-          </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card featured">
-        <span class="project-badge">IN PRODUCTION</span>
-        <h3>NUMO - AI-Powered SDLC Automation</h3>
-        <div class="project-case">
-          <div class="project-case-row">
-            <span class="project-case-label">Problem</span>
-            <div class="project-case-content">FAB needed faster SDLC artifact generation without losing Entra ID governance, auditability, or integration with Jira and Confluence.</div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">My Work</span>
-            <div class="project-case-content"><ul class="project-work"><li>Architected and shipped the platform on AKS using FastAPI, Azure OpenAI, and pgvector RAG.</li><li>Automated requirements documents, Jira stories, Confluence pages, and BDD feature files.</li><li>Cut the analyst-to-delivery cycle from 3-5 days to under 4 hours.</li></ul></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Stack</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Azure OpenAI</span><span class="project-tag">pgvector RAG</span><span class="project-tag">FastAPI</span><span class="project-tag">AKS</span><span class="project-tag">React</span><span class="project-tag">Jira + Confluence</span><span class="project-tag">Entra ID RBAC</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Scope</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">3-5 days to under 4 hrs</span><span class="project-metric">6 modules</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Design</span>
-            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20NUMO%20-%20AI-Powered%20SDLC%20Automation&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20NUMO%20-%20AI-Powered%20SDLC%20Automation.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the NUMO - AI-Powered SDLC Automation architecture">Request Access</a></div>
-          </div>
-        </div>
-      </div>
+    <!-- ── PROJECTS ── -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-inner">
+        <p class="section-label">Projects</p>
+        <h2 id="projects-title">What I've built.</h2>
+        <p class="section-desc">Enterprise AI platforms and open-source infrastructure showcasing real-world patterns.</p>
 
-      <div class="project-card featured">
-        <span class="project-badge">ML ORCHESTRATION</span>
-        <h3>Next-Best-Action Platform</h3>
-        <div class="project-case">
-          <div class="project-case-row">
-            <span class="project-case-label">Problem</span>
-            <div class="project-case-content">Client data has to move from file arrival through GPU training and customer scoring, and recover cleanly when a job stalls.</div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">My Work</span>
-            <div class="project-case-content"><ul class="project-work"><li>Designed and operated the Argo Workflows orchestration for training and inference across AKS and EKS.</li><li>Scheduled H100 and A10G GPU pools with taints, tolerations, and node affinity.</li><li>Set controller parallelism limits and RBAC for workflow pods.</li></ul></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Stack</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Argo Workflows</span><span class="project-tag">Argo Events</span><span class="project-tag">AKS + EKS</span><span class="project-tag">NVIDIA GPU</span><span class="project-tag">PostgreSQL</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Scope</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">2 model families</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Design</span>
-            <div class="project-case-content access-row"><span>Architecture diagrams are private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Next-Best-Action%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Next-Best-Action%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Next-Best-Action Platform architecture">Request Access</a></div>
-          </div>
-        </div>
-      </div>
+        <p class="projects-label">Enterprise Projects</p>
+        <p class="arch-note">Private enterprise work, so the source code is not public. Architecture diagrams are private and shared only with approved requests.</p>
+        <div class="projects-featured">
 
-      <div class="project-card featured">
-        <span class="project-badge">BATCH PLATFORM</span>
-        <h3>Credit-Risk Feature Platform</h3>
-        <div class="project-case">
-          <div class="project-case-row">
-            <span class="project-case-label">Problem</span>
-            <div class="project-case-content">Turning raw credit tables into a scored feature matrix takes long LLM and ML stages, with human approval between them.</div>
+          <div class="project-card featured wide">
+            <span class="project-badge">DUAL-CLOUD</span>
+            <h3>Foundation Model Platform</h3>
+            <div class="project-case">
+              <div class="project-case-row">
+                <span class="project-case-label">Problem</span>
+                <div class="project-case-content">Training, evaluating, and serving a customer-behaviour foundation model on two clouds had led to two diverged sets of workflow templates.</div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">My Work</span>
+                <div class="project-case-content"><ul class="project-work"><li>Architected and own the platform on AKS and EKS, and recorded the move to one shared Argo template set in ADRs.</li><li>Built 25 Argo WorkflowTemplates across four model architectures and three products.</li><li>Built a GPU node-pool autoscaler that scales pools to zero behind an in-use safety check.</li><li>Added reconciliation that closes runs lost to OOM kills, evictions, node loss, or shutdown.</li></ul></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Stack</span>
+                <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS + EKS</span><span class="project-tag">Argo Workflows</span><span class="project-tag">H100 / A10G GPUs</span><span class="project-tag">Terraform</span><span class="project-tag">Helm</span><span class="project-tag">FastAPI</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Scope</span>
+                <div class="project-case-content"><div class="project-metrics"><span class="project-metric">25 WorkflowTemplates</span><span class="project-metric">4 environments</span><span class="project-metric">4 model architectures</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Design</span>
+                <div class="project-case-content access-row"><span>Architecture diagrams are private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Foundation%20Model%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Foundation%20Model%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Foundation Model Platform architecture">Request Access</a></div>
+              </div>
+            </div>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">My Work</span>
-            <div class="project-case-content"><ul class="project-work"><li>Built the batch platform on AKS with five Argo WorkflowTemplates and a dedicated node pool.</li><li>Exposed five modules through an HTTP API that is reachable only over VPN.</li><li>Fixed a prompt-block flattening bug that had disabled prompt caching.</li></ul></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Stack</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS</span><span class="project-tag">Argo Workflows</span><span class="project-tag">FastAPI</span><span class="project-tag">LangGraph</span><span class="project-tag">Amazon Bedrock</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Scope</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">5 WorkflowTemplates</span><span class="project-metric">5 modules</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Design</span>
-            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Credit-Risk%20Feature%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Credit-Risk%20Feature%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Credit-Risk Feature Platform architecture">Request Access</a></div>
-          </div>
-        </div>
-      </div>
 
-      <div class="project-card featured">
-        <span class="project-badge">LLM PRODUCT</span>
-        <h3>AI Code Review Service</h3>
-        <div class="project-case">
-          <div class="project-case-row">
-            <span class="project-case-label">Problem</span>
-            <div class="project-case-content">Teams needed a repeatable way to check whether a repository is ready for production.</div>
+          <div class="project-card featured">
+            <span class="project-badge">IN PRODUCTION</span>
+            <h3>NUMO - AI-Powered SDLC Automation</h3>
+            <div class="project-case">
+              <div class="project-case-row">
+                <span class="project-case-label">Problem</span>
+                <div class="project-case-content">FAB needed faster SDLC artifact generation without losing Entra ID governance, auditability, or integration with Jira and Confluence.</div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">My Work</span>
+                <div class="project-case-content"><ul class="project-work"><li>Architected and shipped the platform on AKS using FastAPI, Azure OpenAI, and pgvector RAG.</li><li>Automated requirements documents, Jira stories, Confluence pages, and BDD feature files.</li><li>Cut the analyst-to-delivery cycle from 3-5 days to under 4 hours.</li></ul></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Stack</span>
+                <div class="project-case-content"><div class="project-tags"><span class="project-tag">Azure OpenAI</span><span class="project-tag">pgvector RAG</span><span class="project-tag">FastAPI</span><span class="project-tag">AKS</span><span class="project-tag">React</span><span class="project-tag">Jira + Confluence</span><span class="project-tag">Entra ID RBAC</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Scope</span>
+                <div class="project-case-content"><div class="project-metrics"><span class="project-metric">3-5 days to under 4 hrs</span><span class="project-metric">6 modules</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Design</span>
+                <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20NUMO%20-%20AI-Powered%20SDLC%20Automation&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20NUMO%20-%20AI-Powered%20SDLC%20Automation.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the NUMO - AI-Powered SDLC Automation architecture">Request Access</a></div>
+              </div>
+            </div>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">My Work</span>
-            <div class="project-case-content"><ul class="project-work"><li>Designed and shipped the product as a CLI and pytest plugin with an async submit/poll client.</li><li>Split the client from the engine and prompts, so the published package contains no internal IP.</li><li>Deployed it on AKS behind a private App Gateway with least-privilege RBAC, and added a CI stage where it reviews its own repository.</li></ul></div>
+
+          <div class="project-card featured">
+            <span class="project-badge">ML ORCHESTRATION</span>
+            <h3>Next-Best-Action Platform</h3>
+            <div class="project-case">
+              <div class="project-case-row">
+                <span class="project-case-label">Problem</span>
+                <div class="project-case-content">Client data has to move from file arrival through GPU training and customer scoring, and recover cleanly when a job stalls.</div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">My Work</span>
+                <div class="project-case-content"><ul class="project-work"><li>Designed and operated the Argo Workflows orchestration for training and inference across AKS and EKS.</li><li>Scheduled H100 and A10G GPU pools with taints, tolerations, and node affinity.</li><li>Set controller parallelism limits and RBAC for workflow pods.</li></ul></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Stack</span>
+                <div class="project-case-content"><div class="project-tags"><span class="project-tag">Argo Workflows</span><span class="project-tag">Argo Events</span><span class="project-tag">AKS + EKS</span><span class="project-tag">NVIDIA GPU</span><span class="project-tag">PostgreSQL</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Scope</span>
+                <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">2 model families</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Design</span>
+                <div class="project-case-content access-row"><span>Architecture diagrams are private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Next-Best-Action%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Next-Best-Action%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Next-Best-Action Platform architecture">Request Access</a></div>
+              </div>
+            </div>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Stack</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS</span><span class="project-tag">FastAPI</span><span class="project-tag">Amazon Bedrock</span><span class="project-tag">PostgreSQL</span><span class="project-tag">Azure Artifacts</span></div></div>
+
+          <div class="project-card featured">
+            <span class="project-badge">BATCH PLATFORM</span>
+            <h3>Credit-Risk Feature Platform</h3>
+            <div class="project-case">
+              <div class="project-case-row">
+                <span class="project-case-label">Problem</span>
+                <div class="project-case-content">Turning raw credit tables into a scored feature matrix takes long LLM and ML stages, with human approval between them.</div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">My Work</span>
+                <div class="project-case-content"><ul class="project-work"><li>Built the batch platform on AKS with five Argo WorkflowTemplates and a dedicated node pool.</li><li>Exposed five modules through an HTTP API that is reachable only over VPN.</li><li>Fixed a prompt-block flattening bug that had disabled prompt caching.</li></ul></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Stack</span>
+                <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS</span><span class="project-tag">Argo Workflows</span><span class="project-tag">FastAPI</span><span class="project-tag">LangGraph</span><span class="project-tag">Amazon Bedrock</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Scope</span>
+                <div class="project-case-content"><div class="project-metrics"><span class="project-metric">5 WorkflowTemplates</span><span class="project-metric">5 modules</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Design</span>
+                <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Credit-Risk%20Feature%20Platform&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Credit-Risk%20Feature%20Platform.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Credit-Risk Feature Platform architecture">Request Access</a></div>
+              </div>
+            </div>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Scope</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">13 engineering dimensions</span></div></div>
+
+          <div class="project-card featured">
+            <span class="project-badge">LLM PRODUCT</span>
+            <h3>AI Code Review Service</h3>
+            <div class="project-case">
+              <div class="project-case-row">
+                <span class="project-case-label">Problem</span>
+                <div class="project-case-content">Teams needed a repeatable way to check whether a repository is ready for production.</div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">My Work</span>
+                <div class="project-case-content"><ul class="project-work"><li>Designed and shipped the product as a CLI and pytest plugin with an async submit/poll client.</li><li>Split the client from the engine and prompts, so the published package contains no internal IP.</li><li>Deployed it on AKS behind a private App Gateway with least-privilege RBAC, and added a CI stage where it reviews its own repository.</li></ul></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Stack</span>
+                <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS</span><span class="project-tag">FastAPI</span><span class="project-tag">Amazon Bedrock</span><span class="project-tag">PostgreSQL</span><span class="project-tag">Azure Artifacts</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Scope</span>
+                <div class="project-case-content"><div class="project-metrics"><span class="project-metric">13 engineering dimensions</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Design</span>
+                <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20AI%20Code%20Review%20Service&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20AI%20Code%20Review%20Service.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the AI Code Review Service architecture">Request Access</a></div>
+              </div>
+            </div>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Design</span>
-            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20AI%20Code%20Review%20Service&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20AI%20Code%20Review%20Service.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the AI Code Review Service architecture">Request Access</a></div>
+
+          <div class="project-card featured">
+            <span class="project-badge">INTEGRATION</span>
+            <h3>Enterprise LLM Gateway</h3>
+            <div class="project-case">
+              <div class="project-case-row">
+                <span class="project-case-label">Problem</span>
+                <div class="project-case-content">Applications need one governed endpoint for several model providers, with per-person keys, budgets, and cost tracking.</div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">My Work</span>
+                <div class="project-case-content"><ul class="project-work"><li>Added an LLM Gateway authentication mode to the credit-risk platform for Bedrock calls routed by model ID.</li><li>Restored prompt caching for those calls by fixing how prompt blocks were passed through.</li></ul></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Stack</span>
+                <div class="project-case-content"><div class="project-tags"><span class="project-tag">Amazon Bedrock</span><span class="project-tag">Azure AI Foundry</span><span class="project-tag">FastAPI</span><span class="project-tag">AKS</span><span class="project-tag">PostgreSQL</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Scope</span>
+                <div class="project-case-content"><div class="project-metrics"><span class="project-metric">Routing by model ID</span><span class="project-metric">Prompt caching</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Design</span>
+                <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Enterprise%20LLM%20Gateway&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Enterprise%20LLM%20Gateway.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Enterprise LLM Gateway architecture">Request Access</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card featured">
+            <span class="project-badge">TERRAFORM</span>
+            <h3>Hub-and-Spoke Hybrid Network</h3>
+            <div class="project-case">
+              <div class="project-case-row">
+                <span class="project-case-label">Problem</span>
+                <div class="project-case-content">Workloads on Azure and AWS, and remote engineers, need private connectivity between the two clouds.</div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">My Work</span>
+                <div class="project-case-content"><ul class="project-work"><li>Codified a high-availability Azure-to-AWS site-to-site VPN in Terraform, with tunnel monitoring and alerting.</li><li>Wrote Terraform for the Azure hub/spoke VNet, AKS, App Gateway, Key Vault, and private PostgreSQL.</li><li>Wrote Terraform for the AWS side, including the VPC, EKS, and Client VPN.</li></ul></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Stack</span>
+                <div class="project-case-content"><div class="project-tags"><span class="project-tag">Terraform</span><span class="project-tag">Azure VNet</span><span class="project-tag">AWS VPC</span><span class="project-tag">VPN Gateway</span><span class="project-tag">Azure DevOps</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Scope</span>
+                <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">Redundant tunnels</span></div></div>
+              </div>
+              <div class="project-case-row">
+                <span class="project-case-label">Design</span>
+                <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Hub-and-Spoke%20Hybrid%20Network&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Hub-and-Spoke%20Hybrid%20Network.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Hub-and-Spoke Hybrid Network architecture">Request Access</a></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="case-study" id="case-study">
+          <p class="projects-label">Architecture Decision Case Study</p>
+          <div class="case-study-header">
+            <h3>One Argo template set for two clouds.</h3>
+            <p>For the Foundation Model platform, the important decision was treating cloud differences as configuration, so AKS and EKS run the same workflows instead of two copies that drift apart.</p>
+          </div>
+          <div class="case-study-grid">
+            <div class="case-study-panel">
+              <span>Challenge</span>
+              <p>Pre-train, evaluate, and serve a foundation model on Azure and AWS, with different GPU types and node-label schemes, starting from two template trees that had already diverged.</p>
+            </div>
+            <div class="case-study-panel">
+              <span>Tradeoff</span>
+              <p>Recorded the decision in ADRs and moved cloud-specific choices behind a single platform setting and a small, fixed set of workflow parameters, accepting stricter rules in exchange for portability.</p>
+            </div>
+            <div class="case-study-panel">
+              <span>Result</span>
+              <p>25 WorkflowTemplates serve four model architectures and three products from one codebase, with GPU pools that scale to zero behind an in-use safety check.</p>
+            </div>
+          </div>
+          <p class="case-study-link"><a class="access-btn" href="case-studies/gpu-scale-to-zero/index.html">Read the full case study</a></p>
+        </div>
+
+        <p class="projects-label">Open Source Portfolio</p>
+        <div class="projects-grid" id="open-source">
+
+          <a href="https://github.com/abdusirshad/mlops-platform-k8s" target="_blank" rel="noopener noreferrer" class="project-card wide">
+            <h3>MLOps Platform on Kubernetes</h3>
+            <p>End-to-end MLOps: train → MLflow registry with an accuracy gate → FastAPI serving on Kubernetes, plus Prometheus/Grafana model-serving observability. Runs via Docker Compose or kind.</p>
+            <div class="project-tags">
+              <span class="project-tag">MLflow</span>
+              <span class="project-tag">Kubernetes</span>
+              <span class="project-tag">FastAPI</span>
+              <span class="project-tag">Prometheus</span>
+              <span class="project-tag">MLOps</span>
+            </div>
+            <span class="project-link">View Repository</span>
+          </a>
+
+          <a href="https://github.com/abdusirshad/terraform-multicloud-hub-spoke" target="_blank" rel="noopener noreferrer" class="project-card">
+            <h3>Multi-Cloud Hub-and-Spoke IaC</h3>
+            <p>A reusable Terraform module library for multi-cloud (Azure + AWS) hub-and-spoke networking with AKS - validate-clean modules, an example root, and fmt/validate/tflint CI.</p>
+            <div class="project-tags">
+              <span class="project-tag">Terraform</span>
+              <span class="project-tag">Azure</span>
+              <span class="project-tag">AWS</span>
+              <span class="project-tag">AKS</span>
+              <span class="project-tag">Azure DevOps</span>
+            </div>
+            <span class="project-link">View Repository</span>
+          </a>
+
+          <a href="https://github.com/abdusirshad/gitops-cicd-platform" target="_blank" rel="noopener noreferrer" class="project-card">
+            <h3>Production GitOps CI/CD Platform</h3>
+            <p>GitHub Actions → GHCR → Argo CD App-of-Apps → Kustomize overlays with Argo Rollouts canary + analysis, kube-prometheus-stack, and k6 load tests. Runs end-to-end on kind.</p>
+            <div class="project-tags">
+              <span class="project-tag">Argo CD</span>
+              <span class="project-tag">Argo Rollouts</span>
+              <span class="project-tag">Kustomize</span>
+              <span class="project-tag">Kubernetes</span>
+              <span class="project-tag">GitHub Actions</span>
+            </div>
+            <span class="project-link">View Repository</span>
+          </a>
+
+          <a href="https://github.com/abdusirshad/devsecops-pipeline" target="_blank" rel="noopener noreferrer" class="project-card">
+            <h3>DevSecOps Pipeline</h3>
+            <p>A 9-stage security pipeline - Gitleaks, Semgrep, Hadolint, Trivy, Checkov, OPA/Conftest, Syft SBOM, and keyless cosign signing - scanning a real sample app. Green on a public fork.</p>
+            <div class="project-tags">
+              <span class="project-tag">DevSecOps</span>
+              <span class="project-tag">GitHub Actions</span>
+              <span class="project-tag">Trivy</span>
+              <span class="project-tag">OPA</span>
+              <span class="project-tag">Cosign</span>
+            </div>
+            <span class="project-link">View Repository</span>
+          </a>
+
+          <a href="https://github.com/abdusirshad/observability-stack" target="_blank" rel="noopener noreferrer" class="project-card">
+            <h3>Observability Stack</h3>
+            <p>One-command Prometheus + Grafana + Alertmanager stack with multi-window burn-rate SLO alerts and auto-provisioned RED/SLO dashboards over an instrumented sample app.</p>
+            <div class="project-tags">
+              <span class="project-tag">Prometheus</span>
+              <span class="project-tag">Grafana</span>
+              <span class="project-tag">Alertmanager</span>
+              <span class="project-tag">SLO</span>
+              <span class="project-tag">SRE</span>
+            </div>
+            <span class="project-link">View Repository</span>
+          </a>
+
+          <a href="https://github.com/abdusirshad/rag-knowledge-search" target="_blank" rel="noopener noreferrer" class="project-card">
+            <h3>RAG Knowledge Search</h3>
+            <p>Reference Retrieval-Augmented Generation platform: FastAPI + hybrid retrieval (FAISS dense + BM25 sparse) + reranking with citations. Runs offline with an extractive fallback; OpenAI/Pinecone optional.</p>
+            <div class="project-tags">
+              <span class="project-tag">RAG</span>
+              <span class="project-tag">LangChain</span>
+              <span class="project-tag">FAISS</span>
+              <span class="project-tag">FastAPI</span>
+              <span class="project-tag">Python</span>
+            </div>
+            <span class="project-link">View Repository</span>
+          </a>
+
+          <a href="https://github.com/abdusirshad/cicd-pipeline-templates" target="_blank" rel="noopener noreferrer" class="project-card">
+            <h3>Reusable CI/CD Templates</h3>
+            <p>A reusable CI/CD template library - GitHub Actions reusable workflows + GitLab CI templates + a Jenkins shared library - demonstrated end-to-end on a bundled sample app with security gates.</p>
+            <div class="project-tags">
+              <span class="project-tag">GitHub Actions</span>
+              <span class="project-tag">GitLab CI</span>
+              <span class="project-tag">Jenkins</span>
+              <span class="project-tag">Reusable Workflows</span>
+              <span class="project-tag">Trivy</span>
+            </div>
+            <span class="project-link">View Repository</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS ── -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="section-inner">
+        <p class="section-label">Tech Stack</p>
+        <h2 id="skills-title">Tools I work with.</h2>
+        <p class="section-desc">The tools behind my platform work across AI infrastructure, cloud, security, and delivery.</p>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 class="skill-card-title">AI and MLOps</h3>
+            <div class="skill-card-items">
+              <span>Argo Workflows</span><span>Argo Events</span><span>GPU Scheduling (H100 / A10G)</span><span>Scale-to-Zero GPU Pools</span><span>Amazon Bedrock</span><span>Azure OpenAI</span><span>RAG + pgvector</span><span class="dim">LangChain</span><span class="dim">Langfuse</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">Containers</h3>
+            <div class="skill-card-items">
+              <span>Kubernetes</span><span>Helm</span><span>Docker</span><span>Karpenter</span><span>KEDA</span><span class="dim">Kustomize</span><span class="dim">Istio</span><span class="dim">OpenShift</span><span class="dim">Node Affinity, Taints, Tolerations</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">Azure</h3>
+            <div class="skill-card-items">
+              <span>AKS</span><span>Virtual Network</span><span>Application Gateway</span><span>Key Vault</span><span>Entra ID</span><span class="dim">ACR</span><span class="dim">Blob Storage</span><span class="dim">Cosmos DB</span><span class="dim">Azure Monitor</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">AWS</h3>
+            <div class="skill-card-items">
+              <span>EKS</span><span>EC2</span><span>VPC</span><span>IAM</span><span>S3</span><span>RDS</span><span class="dim">Lambda</span><span class="dim">KMS</span><span class="dim">Route 53</span><span class="dim">ECR</span><span class="dim">CloudWatch</span><span class="dim">Systems Manager</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">Infrastructure as Code</h3>
+            <div class="skill-card-items">
+              <span>Terraform</span><span>Terraform Drift Reconciliation</span><span>Azure-to-AWS HA VPN</span><span class="dim">CloudFormation</span><span class="dim">Ansible</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">CI/CD</h3>
+            <div class="skill-card-items">
+              <span>Azure DevOps</span><span>Argo CD</span><span>GitLab CI/CD</span><span>Jenkins</span><span>GitHub Actions</span><span class="dim">Azure Artifacts</span><span class="dim">JFrog Artifactory</span><span class="dim">Nexus</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">Security</h3>
+            <div class="skill-card-items">
+              <span>Trivy</span><span>OIDC Workload Identity Federation</span><span>IRSA</span><span>Azure Workload Identity</span><span>HashiCorp Vault</span><span class="dim">SonarQube</span><span class="dim">Snyk</span><span class="dim">OWASP ZAP</span><span class="dim">RBAC, SSO, OAuth 2.0</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">Observability and SRE</h3>
+            <div class="skill-card-items">
+              <span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span><span>SLO / SLI</span><span class="dim">ELK Stack</span><span class="dim">Incident Response</span><span class="dim">Runbooks</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3 class="skill-card-title">Languages and Data</h3>
+            <div class="skill-card-items">
+              <span>Python</span><span>FastAPI</span><span>Bash</span><span>PostgreSQL</span><span class="dim">pytest</span><span class="dim">PowerShell</span><span class="dim">Groovy</span><span class="dim">Alembic</span><span class="dim">DynamoDB</span><span class="dim">Aurora</span><span class="dim">MySQL</span><span class="dim">MongoDB</span>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="project-card featured">
-        <span class="project-badge">INTEGRATION</span>
-        <h3>Enterprise LLM Gateway</h3>
-        <div class="project-case">
-          <div class="project-case-row">
-            <span class="project-case-label">Problem</span>
-            <div class="project-case-content">Applications need one governed endpoint for several model providers, with per-person keys, budgets, and cost tracking.</div>
+    <!-- ── CERTIFICATIONS ── -->
+    <section id="certifications" aria-labelledby="certifications-title">
+      <div class="section-inner">
+        <p class="section-label">Certifications and Education</p>
+        <h2 id="certifications-title">Credentials.</h2>
+        <div class="certs-grid">
+          <div class="cert-card">
+            <div class="cert-info">
+              <h3>Certified Kubernetes Administrator</h3>
+              <p>Linux Foundation / CNCF - CKA</p>
+            </div>
+            <span class="cert-badge">2025</span>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">My Work</span>
-            <div class="project-case-content"><ul class="project-work"><li>Added an LLM Gateway authentication mode to the credit-risk platform for Bedrock calls routed by model ID.</li><li>Restored prompt caching for those calls by fixing how prompt blocks were passed through.</li></ul></div>
+          <div class="cert-card">
+            <div class="cert-info">
+              <h3>Azure Administrator Associate</h3>
+              <p>Microsoft - AZ-104</p>
+            </div>
+            <span class="cert-badge">2025</span>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Stack</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Amazon Bedrock</span><span class="project-tag">Azure AI Foundry</span><span class="project-tag">FastAPI</span><span class="project-tag">AKS</span><span class="project-tag">PostgreSQL</span></div></div>
+          <div class="cert-card">
+            <div class="cert-info">
+              <h3>Azure Fundamentals</h3>
+              <p>Microsoft - AZ-900</p>
+            </div>
+            <span class="cert-badge">2025</span>
           </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Scope</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">Routing by model ID</span><span class="project-metric">Prompt caching</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Design</span>
-            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Enterprise%20LLM%20Gateway&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Enterprise%20LLM%20Gateway.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Enterprise LLM Gateway architecture">Request Access</a></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card featured">
-        <span class="project-badge">TERRAFORM</span>
-        <h3>Hub-and-Spoke Hybrid Network</h3>
-        <div class="project-case">
-          <div class="project-case-row">
-            <span class="project-case-label">Problem</span>
-            <div class="project-case-content">Workloads on Azure and AWS, and remote engineers, need private connectivity between the two clouds.</div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">My Work</span>
-            <div class="project-case-content"><ul class="project-work"><li>Codified a high-availability Azure-to-AWS site-to-site VPN in Terraform, with tunnel monitoring and alerting.</li><li>Wrote Terraform for the Azure hub/spoke VNet, AKS, App Gateway, Key Vault, and private PostgreSQL.</li><li>Wrote Terraform for the AWS side, including the VPC, EKS, and Client VPN.</li></ul></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Stack</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Terraform</span><span class="project-tag">Azure VNet</span><span class="project-tag">AWS VPC</span><span class="project-tag">VPN Gateway</span><span class="project-tag">Azure DevOps</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Scope</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">Redundant tunnels</span></div></div>
-          </div>
-          <div class="project-case-row">
-            <span class="project-case-label">Design</span>
-            <div class="project-case-content access-row"><span>Architecture diagram is private and shared on request.</span><a class="access-btn" href="mailto:abdusirshad@gmail.com?subject=Architecture%20access%20request%3A%20Hub-and-Spoke%20Hybrid%20Network&amp;body=Hi%20Irshad%2C%0A%0AI%20would%20like%20to%20view%20the%20architecture%20for%20Hub-and-Spoke%20Hybrid%20Network.%0A%0AName%3A%0ACompany%20and%20role%3A%0AReason%20for%20request%3A%0A" aria-label="Request access to the Hub-and-Spoke Hybrid Network architecture">Request Access</a></div>
+          <div class="cert-card">
+            <div class="cert-info">
+              <h3>Bachelor of Technology in Information Technology</h3>
+              <p>Muzaffarpur Institute of Technology, Bihar, India</p>
+            </div>
+            <span class="cert-badge">2018</span>
           </div>
         </div>
       </div>
+    </section>
 
-    </div>
+    <!-- ── FREELANCE ── -->
+    <section id="freelance" aria-labelledby="freelance-title">
+      <div class="section-inner">
+        <p class="section-label">Services</p>
+        <h2 id="freelance-title">Freelance &amp; Consulting</h2>
+        <div class="avail-badge"><span></span> Currently accepting new engagements</div>
+        <p class="section-desc">I take on freelance engagements for startups and enterprises needing senior-level Cloud &amp; AI platform expertise - remotely from India, aligned to UAE / Europe / UK / US / Australia timezones.</p>
+        <div class="freelance-grid">
+          <div class="freelance-card">
+            <h3>Kubernetes &amp; AKS/EKS Setup</h3>
+            <p>Cluster design, Helm charts, RBAC, autoscaling, namespace isolation, and GitOps-ready infrastructure from scratch.</p>
+          </div>
+          <div class="freelance-card">
+            <h3>AI &amp; MLOps Platform Build</h3>
+            <p>Argo Workflows training and inference pipelines, GPU pools that scale to zero, and RAG services on FastAPI, Azure OpenAI or Amazon Bedrock, and pgvector.</p>
+          </div>
+          <div class="freelance-card">
+            <h3>Terraform IaC &amp; Cloud Architecture</h3>
+            <p>Multi-cloud (Azure + AWS) hub-spoke networks, site-to-site VPN, modular Terraform, CI-driven plan/apply, and cost-optimised infrastructure.</p>
+          </div>
+          <div class="freelance-card">
+            <h3>DevSecOps Pipeline</h3>
+            <p>Trivy gates, keyless OIDC cloud access, secret scanning, SBOMs, image signing, and policy-as-code across Azure DevOps, GitHub Actions, and GitLab CI.</p>
+          </div>
+          <div class="freelance-card">
+            <h3>Observability &amp; SRE</h3>
+            <p>Prometheus + Grafana + Alertmanager stacks with SLO/SLI recording rules, multi-window burn-rate alerts, and runbooks.</p>
+          </div>
+          <div class="freelance-card">
+            <h3>CI/CD &amp; GitOps</h3>
+            <p>Argo CD App-of-Apps, Argo Rollouts canary deployments, reusable GitHub Actions workflows, and kustomize overlay structures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="case-study reveal">
-      <span class="projects-label">Architecture Decision Case Study</span>
-      <div class="case-study-header">
-        <h3>One Argo template set for two clouds.</h3>
-        <p>For the Foundation Model platform, the important decision was treating cloud differences as configuration, so AKS and EKS run the same workflows instead of two copies that drift apart.</p>
+    <!-- ── CONTACT ── -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-inner contact-inner">
+        <h2 id="contact-title">Let's Build Reliable<br>Infrastructure Together.</h2>
+        <p class="section-desc">Open to Lead AI Platform / MLOps / Cloud roles and available for freelance projects globally.</p>
+        <div class="contact-links">
+          <a href="tel:+919097421696" class="contact-link">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.08 6.08l1.09-1.09a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91-9097421696
+          </a>
+          <a href="mailto:abdusirshad@gmail.com" class="contact-link">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            abdusirshad@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/md-irshad-devops/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/abdusirshad" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
       </div>
-      <div class="case-study-grid">
-        <div class="case-study-panel">
-          <span>Challenge</span>
-          <p>Pre-train, evaluate, and serve a foundation model on Azure and AWS, with different GPU types and node-label schemes, starting from two template trees that had already diverged.</p>
-        </div>
-        <div class="case-study-panel">
-          <span>Tradeoff</span>
-          <p>Recorded the decision in ADRs and moved cloud-specific choices behind a single platform setting and a small, fixed set of workflow parameters, accepting stricter rules in exchange for portability.</p>
-        </div>
-        <div class="case-study-panel">
-          <span>Result</span>
-          <p>25 WorkflowTemplates serve four model architectures and three products from one codebase, with GPU pools that scale to zero behind an in-use safety check.</p>
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <div class="projects-label">Open Source Portfolio</div>
-    <div class="projects-grid">
-
-      <a href="https://github.com/abdusirshad/terraform-multicloud-hub-spoke" target="_blank" rel="noopener noreferrer" class="project-card">
-        <h3>Multi-Cloud Hub-and-Spoke IaC</h3>
-        <p>A reusable Terraform module library for multi-cloud (Azure + AWS) hub-and-spoke networking with AKS - validate-clean modules, an example root, and fmt/validate/tflint CI.</p>
-        <div class="project-tags">
-          <span class="project-tag">Terraform</span>
-          <span class="project-tag">Azure</span>
-          <span class="project-tag">AWS</span>
-          <span class="project-tag">AKS</span>
-          <span class="project-tag">Azure DevOps</span>
-        </div>
-        <span class="project-link">View Repository</span>
-      </a>
-
-      <a href="https://github.com/abdusirshad/gitops-cicd-platform" target="_blank" rel="noopener noreferrer" class="project-card">
-        <h3>Production GitOps CI/CD Platform</h3>
-        <p>GitHub Actions → GHCR → Argo CD App-of-Apps → Kustomize overlays with Argo Rollouts canary + analysis, kube-prometheus-stack, and k6 load tests. Runs end-to-end on kind.</p>
-        <div class="project-tags">
-          <span class="project-tag">Argo CD</span>
-          <span class="project-tag">Argo Rollouts</span>
-          <span class="project-tag">Kustomize</span>
-          <span class="project-tag">Kubernetes</span>
-          <span class="project-tag">GitHub Actions</span>
-        </div>
-        <span class="project-link">View Repository</span>
-      </a>
-
-      <a href="https://github.com/abdusirshad/devsecops-pipeline" target="_blank" rel="noopener noreferrer" class="project-card">
-        <h3>DevSecOps Pipeline</h3>
-        <p>A 9-stage security pipeline - Gitleaks, Semgrep, Hadolint, Trivy, Checkov, OPA/Conftest, Syft SBOM, and keyless cosign signing - scanning a real sample app. Green on a public fork.</p>
-        <div class="project-tags">
-          <span class="project-tag">DevSecOps</span>
-          <span class="project-tag">GitHub Actions</span>
-          <span class="project-tag">Trivy</span>
-          <span class="project-tag">OPA</span>
-          <span class="project-tag">Cosign</span>
-        </div>
-        <span class="project-link">View Repository</span>
-      </a>
-
-      <a href="https://github.com/abdusirshad/mlops-platform-k8s" target="_blank" rel="noopener noreferrer" class="project-card">
-        <h3>MLOps Platform on Kubernetes</h3>
-        <p>End-to-end MLOps: train → MLflow registry with an accuracy gate → FastAPI serving on Kubernetes, plus Prometheus/Grafana model-serving observability. Runs via Docker Compose or kind.</p>
-        <div class="project-tags">
-          <span class="project-tag">MLflow</span>
-          <span class="project-tag">Kubernetes</span>
-          <span class="project-tag">FastAPI</span>
-          <span class="project-tag">Prometheus</span>
-          <span class="project-tag">MLOps</span>
-        </div>
-        <span class="project-link">View Repository</span>
-      </a>
-
-      <a href="https://github.com/abdusirshad/observability-stack" target="_blank" rel="noopener noreferrer" class="project-card">
-        <h3>Observability Stack</h3>
-        <p>One-command Prometheus + Grafana + Alertmanager stack with multi-window burn-rate SLO alerts and auto-provisioned RED/SLO dashboards over an instrumented sample app.</p>
-        <div class="project-tags">
-          <span class="project-tag">Prometheus</span>
-          <span class="project-tag">Grafana</span>
-          <span class="project-tag">Alertmanager</span>
-          <span class="project-tag">SLO</span>
-          <span class="project-tag">SRE</span>
-        </div>
-        <span class="project-link">View Repository</span>
-      </a>
-
-      <a href="https://github.com/abdusirshad/rag-knowledge-search" target="_blank" rel="noopener noreferrer" class="project-card">
-        <h3>RAG Knowledge Search</h3>
-        <p>Reference Retrieval-Augmented Generation platform: FastAPI + hybrid retrieval (FAISS dense + BM25 sparse) + reranking with citations. Runs offline with an extractive fallback; OpenAI/Pinecone optional.</p>
-        <div class="project-tags">
-          <span class="project-tag">RAG</span>
-          <span class="project-tag">LangChain</span>
-          <span class="project-tag">FAISS</span>
-          <span class="project-tag">FastAPI</span>
-          <span class="project-tag">Python</span>
-        </div>
-        <span class="project-link">View Repository</span>
-      </a>
-
-      <a href="https://github.com/abdusirshad/cicd-pipeline-templates" target="_blank" rel="noopener noreferrer" class="project-card">
-        <h3>Reusable CI/CD Templates</h3>
-        <p>A reusable CI/CD template library - GitHub Actions reusable workflows + GitLab CI templates + a Jenkins shared library - demonstrated end-to-end on a bundled sample app with security gates.</p>
-        <div class="project-tags">
-          <span class="project-tag">GitHub Actions</span>
-          <span class="project-tag">GitLab CI</span>
-          <span class="project-tag">Jenkins</span>
-          <span class="project-tag">Reusable Workflows</span>
-          <span class="project-tag">Trivy</span>
-        </div>
-        <span class="project-link">View Repository</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── SKILLS ── -->
-<section id="skills">
-  <div class="section-inner reveal">
-    <span class="section-label">Tech Stack</span>
-    <h2>Tools I work with.</h2>
-    <p class="section-desc">The tools behind my platform work across AI infrastructure, cloud, security, and delivery.</p>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-card-title">AI and MLOps</div>
-        <div class="skill-card-items">
-          <span>Argo Workflows</span><span>Argo Events</span><span>GPU Scheduling (H100 / A10G)</span><span>Scale-to-Zero GPU Pools</span><span>Amazon Bedrock</span><span>Azure OpenAI</span><span>RAG + pgvector</span><span class="dim">LangChain</span><span class="dim">Langfuse</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">Containers</div>
-        <div class="skill-card-items">
-          <span>Kubernetes</span><span>Helm</span><span>Docker</span><span>Karpenter</span><span>KEDA</span><span class="dim">Kustomize</span><span class="dim">Istio</span><span class="dim">OpenShift</span><span class="dim">Node Affinity, Taints, Tolerations</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">Azure</div>
-        <div class="skill-card-items">
-          <span>AKS</span><span>Virtual Network</span><span>Application Gateway</span><span>Key Vault</span><span>Entra ID</span><span class="dim">ACR</span><span class="dim">Blob Storage</span><span class="dim">Cosmos DB</span><span class="dim">Azure Monitor</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">AWS</div>
-        <div class="skill-card-items">
-          <span>EKS</span><span>EC2</span><span>VPC</span><span>IAM</span><span>S3</span><span>RDS</span><span class="dim">Lambda</span><span class="dim">KMS</span><span class="dim">Route 53</span><span class="dim">ECR</span><span class="dim">CloudWatch</span><span class="dim">Systems Manager</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">Infrastructure as Code</div>
-        <div class="skill-card-items">
-          <span>Terraform</span><span>Terraform Drift Reconciliation</span><span>Azure-to-AWS HA VPN</span><span class="dim">CloudFormation</span><span class="dim">Ansible</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">CI/CD</div>
-        <div class="skill-card-items">
-          <span>Azure DevOps</span><span>Argo CD</span><span>GitLab CI/CD</span><span>Jenkins</span><span>GitHub Actions</span><span class="dim">Azure Artifacts</span><span class="dim">JFrog Artifactory</span><span class="dim">Nexus</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">Security</div>
-        <div class="skill-card-items">
-          <span>Trivy</span><span>OIDC Workload Identity Federation</span><span>IRSA</span><span>Azure Workload Identity</span><span>HashiCorp Vault</span><span class="dim">SonarQube</span><span class="dim">Snyk</span><span class="dim">OWASP ZAP</span><span class="dim">RBAC, SSO, OAuth 2.0</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">Observability and SRE</div>
-        <div class="skill-card-items">
-          <span>Prometheus</span><span>Grafana</span><span>OpenTelemetry</span><span>SLO / SLI</span><span class="dim">ELK Stack</span><span class="dim">Incident Response</span><span class="dim">Runbooks</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-card-title">Languages and Data</div>
-        <div class="skill-card-items">
-          <span>Python</span><span>FastAPI</span><span>Bash</span><span>PostgreSQL</span><span class="dim">pytest</span><span class="dim">PowerShell</span><span class="dim">Groovy</span><span class="dim">Alembic</span><span class="dim">DynamoDB</span><span class="dim">Aurora</span><span class="dim">MySQL</span><span class="dim">MongoDB</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CERTIFICATIONS ── -->
-<section id="certifications">
-  <div class="section-inner reveal">
-    <span class="section-label">Certifications and Education</span>
-    <h2>Credentials.</h2>
-    <div class="certs-grid">
-      <div class="cert-card">
-        <div class="cert-info">
-          <h4>Certified Kubernetes Administrator</h4>
-          <p>Linux Foundation / CNCF - CKA</p>
-        </div>
-        <span class="cert-badge">2025</span>
-      </div>
-      <div class="cert-card">
-        <div class="cert-info">
-          <h4>Azure Administrator Associate</h4>
-          <p>Microsoft - AZ-104</p>
-        </div>
-        <span class="cert-badge">2025</span>
-      </div>
-      <div class="cert-card">
-        <div class="cert-info">
-          <h4>Azure Fundamentals</h4>
-          <p>Microsoft - AZ-900</p>
-        </div>
-        <span class="cert-badge">2025</span>
-      </div>
-      <div class="cert-card">
-        <div class="cert-info">
-          <h4>Bachelor of Technology in Information Technology</h4>
-          <p>Muzaffarpur Institute of Technology, Bihar, India</p>
-        </div>
-        <span class="cert-badge">2018</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FREELANCE ── -->
-<section id="freelance">
-  <div class="section-inner reveal">
-    <span class="section-label">Services</span>
-    <h2>Freelance & Consulting</h2>
-    <div class="avail-badge"><span></span> Currently accepting new engagements</div>
-    <p class="section-desc">I take on freelance engagements for startups and enterprises needing senior-level Cloud & AI platform expertise - remotely from India, aligned to UAE / Europe / UK / US / Australia timezones.</p>
-    <div class="freelance-grid">
-      <div class="freelance-card">
-        <h4>Kubernetes & AKS/EKS Setup</h4>
-        <p>Cluster design, Helm charts, RBAC, autoscaling, namespace isolation, and GitOps-ready infrastructure from scratch.</p>
-      </div>
-      <div class="freelance-card">
-        <h4>AI & MLOps Platform Build</h4>
-        <p>Argo Workflows training and inference pipelines, GPU pools that scale to zero, and RAG services on FastAPI, Azure OpenAI or Amazon Bedrock, and pgvector.</p>
-      </div>
-      <div class="freelance-card">
-        <h4>Terraform IaC & Cloud Architecture</h4>
-        <p>Multi-cloud (Azure + AWS) hub-spoke networks, site-to-site VPN, modular Terraform, CI-driven plan/apply, and cost-optimised infrastructure.</p>
-      </div>
-      <div class="freelance-card">
-        <h4>DevSecOps Pipeline</h4>
-        <p>Trivy gates, keyless OIDC cloud access, secret scanning, SBOMs, image signing, and policy-as-code across Azure DevOps, GitHub Actions, and GitLab CI.</p>
-      </div>
-      <div class="freelance-card">
-        <h4>Observability & SRE</h4>
-        <p>Prometheus + Grafana + Alertmanager stacks with SLO/SLI recording rules, multi-window burn-rate alerts, and runbooks.</p>
-      </div>
-      <div class="freelance-card">
-        <h4>CI/CD & GitOps</h4>
-        <p>Argo CD App-of-Apps, Argo Rollouts canary deployments, reusable GitHub Actions workflows, and kustomize overlay structures.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="section-inner contact-inner reveal">
-    <h2>Let's Build Reliable<br>Infrastructure Together.</h2>
-    <p class="section-desc" style="margin-left:auto;margin-right:auto;">Open to Lead AI Platform / MLOps / Cloud roles and available for freelance projects globally.</p>
-    <div class="contact-links">
-      <a href="tel:+919097421696" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.08 6.08l1.09-1.09a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +91-9097421696
-      </a>
-      <a href="mailto:abdusirshad@gmail.com" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        abdusirshad@gmail.com
-      </a>
-      <a href="https://linkedin.com/in/md-irshad-devops/" target="_blank" rel="noopener noreferrer" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/abdusirshad" target="_blank" rel="noopener noreferrer" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        GitHub
-      </a>
-    </div>
-  </div>
-</section>
+  </main>
 
 <footer>
   <div class="footer-meta">
@@ -1481,66 +772,6 @@
   <p>Built by Md. Irshad &middot; <a href="https://github.com/abdusirshad/portfolio" target="_blank" rel="noopener noreferrer">github.com/abdusirshad/portfolio</a></p>
 </footer>
 
-<script>
-  // Scroll reveal
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // Staggered card reveals
-  const cardObserver = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        cardObserver.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
-  document.querySelectorAll('.project-card, .skill-card, .freelance-card, .timeline-card').forEach(el => {
-    el.classList.add('reveal-card');
-    cardObserver.observe(el);
-  });
-
-  // Mobile menu
-  const navLinks = document.querySelector('.nav-links');
-  const menuToggle = document.querySelector('#menu-toggle');
-
-  function setMenuOpen(isOpen) {
-    navLinks.classList.toggle('open', isOpen);
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-  }
-
-  menuToggle.addEventListener('click', () => {
-    setMenuOpen(!navLinks.classList.contains('open'));
-  });
-
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => setMenuOpen(false));
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) setMenuOpen(false);
-  });
-
-  // Progress and active nav on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const progressBar = document.querySelector('.page-progress span');
-
-  function updatePageState() {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0;
-    progressBar.style.transform = `scaleX(${progress})`;
-
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-    });
-  }
-
-  window.addEventListener('scroll', updatePageState, { passive: true });
-  updatePageState();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
