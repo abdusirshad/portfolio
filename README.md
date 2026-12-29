@@ -23,7 +23,7 @@ Lead AI Platform & MLOps Engineer with **7+ years** building and operating cloud
 
 - **Specialties:** Kubernetes (EKS/AKS), Argo Workflows, GPU scheduling, Terraform IaC, CI/CD & GitOps, MLOps, DevSecOps, SRE, FinOps
 - **Certifications:** CKA · Azure Administrator (AZ-104) · Azure Fundamentals (AZ-900)
-- **Open to:** Remote lead and senior Cloud / DevOps / Platform / MLOps / DevSecOps roles (US · UK · Australia)
+- **Open to:** Remote lead and senior Cloud / DevOps / Platform / MLOps / DevSecOps roles (UAE · Europe · UK · US · Australia)
 
 ## Enterprise Projects
 
@@ -52,5 +52,5 @@ Each repo is runnable with a green CI pipeline — clone and follow the Quicksta
 ---
 
 <div align="center">
-<i>Open to remote lead and senior Cloud / DevOps / Platform / MLOps / DevSecOps roles — US 🇺🇸 · UK 🇬🇧 · Australia 🇦🇺</i>
+<i>Open to remote lead and senior Cloud / DevOps / Platform / MLOps / DevSecOps roles — UAE 🇦🇪 · Europe 🇪🇺 · UK 🇬🇧 · US 🇺🇸 · Australia 🇦🇺</i>
 </div>
