@@ -586,6 +586,27 @@
       width: 8px; height: 8px; border-radius: 50%;
       background: rgba(255,255,255,0.12);
     }
+    .arch-thumb {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: left top;
+      background: #fff;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+    }
+    .project-card.wide { grid-column: 1 / -1; }
+    .arch-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.25rem; margin: 1.25rem 0 1.75rem; }
+    .arch-link { display: block; text-decoration: none; min-width: 0; }
+    .arch-link .arch-thumb { margin-bottom: 0.6rem; }
+    .arch-link .project-link { font-size: 0.78rem; margin-top: 0; }
+    .arch-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
+    .project-work { list-style: none; display: grid; gap: 0.5rem; }
+    .project-work li { padding-left: 1rem; position: relative; }
+    .project-work li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .arch-note { color: var(--muted, #A1A1AA); font-size: 0.9rem; max-width: 640px; margin-bottom: 1.5rem; }
     .browser-url {
       flex: 1; margin-left: 8px;
       padding: 4px 10px; border-radius: 5px;
@@ -998,27 +1019,20 @@
     <h2>What I've built.</h2>
     <p class="section-desc">Enterprise AI platforms and open-source infrastructure showcasing real-world patterns.</p>
 
-    <div class="projects-label">Enterprise AI Platforms</div>
+    <div class="projects-label">Enterprise Projects</div>
+    <p class="arch-note">Private enterprise work, so the source code is not public. Diagrams are generalised reference architectures with identifying details removed. Select one to view it full size.</p>
     <div class="projects-featured">
 
-      <div class="project-card featured">
+      <div class="project-card featured wide">
         <span class="project-badge">DUAL-CLOUD</span>
-        <div class="browser-frame">
-          <div class="browser-bar">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">foundation-model-platform / architecture</div>
-          </div>
-          <div class="browser-body">
-            <svg viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Platform backend submits runs to one shared Argo template set that runs on AKS and EKS GPU pools">
-              <rect x="0" y="32" width="86" height="36" rx="7" stroke="#3B82F6" stroke-width="1.2" fill="rgba(59,130,246,0.04)"/><text x="43" y="49" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="600">Platform backend</text><text x="43" y="60" text-anchor="middle" fill="#A1A1AA" font-size="6.5" font-family="Inter">admission planner</text>
-              <path d="M86 50 L122 50" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="4 2"/>
-              <rect x="122" y="32" width="110" height="36" rx="7" stroke="#3B82F6" stroke-width="1.2" fill="rgba(59,130,246,0.04)"/><text x="177" y="49" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="600">Argo Workflows</text><text x="177" y="60" text-anchor="middle" fill="#A1A1AA" font-size="6.5" font-family="Inter">25 shared templates</text>
-              <path d="M232 44 L280 24" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="4 2"/>
-              <path d="M232 56 L280 76" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="4 2"/>
-              <rect x="280" y="6" width="118" height="36" rx="7" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="rgba(59,130,246,0.04)"/><text x="339" y="23" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="600">AKS</text><text x="339" y="34" text-anchor="middle" fill="#A1A1AA" font-size="6.5" font-family="Inter">H100 GPU pools</text>
-              <rect x="280" y="58" width="118" height="36" rx="7" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" fill="rgba(59,130,246,0.04)"/><text x="339" y="75" text-anchor="middle" fill="#fff" font-size="8" font-family="Inter" font-weight="600">EKS</text><text x="339" y="86" text-anchor="middle" fill="#A1A1AA" font-size="6.5" font-family="Inter">A10G GPU pools</text>
-            </svg>
-          </div>
+        <div class="arch-row">
+          <a href="assets/architecture/foundation-model-platform.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/foundation-model-platform-thumb.webp" width="880" height="595" loading="lazy" alt="Platform architecture diagram" />
+            <span class="project-link">Platform: Open Full Diagram</span>
+          </a><a href="assets/architecture/foundation-model-training-pipelines.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/foundation-model-training-pipelines-thumb.webp" width="880" height="574" loading="lazy" alt="Training and Inference architecture diagram" />
+            <span class="project-link">Training and Inference: Open Full Diagram</span>
+          </a>
         </div>
         <h3>Foundation Model Platform</h3>
         <div class="project-case">
@@ -1027,15 +1041,18 @@
             <div class="project-case-content">Training, evaluating, and serving a customer-behaviour foundation model on two clouds had led to two diverged sets of workflow templates.</div>
           </div>
           <div class="project-case-row">
-            <span class="project-case-label">Solution</span>
-            <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS + EKS</span><span class="project-tag">Argo Workflows</span><span class="project-tag">H100 / A10G GPUs</span><span class="project-tag">Scale-to-zero</span><span class="project-tag">Terraform</span><span class="project-tag">Helm</span></div></div>
+            <span class="project-case-label">My Work</span>
+            <div class="project-case-content"><ul class="project-work"><li>Architected and own the platform on AKS and EKS, and recorded the move to one shared Argo template set in ADRs.</li><li>Built 25 Argo WorkflowTemplates across four model architectures and three products.</li><li>Built a GPU node-pool autoscaler that scales pools to zero behind an in-use safety check.</li><li>Added reconciliation that closes runs lost to OOM kills, evictions, node loss, or shutdown.</li></ul></div>
           </div>
           <div class="project-case-row">
-            <span class="project-case-label">Impact</span>
-            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">25 shared templates</span><span class="project-metric">4 environments</span><span class="project-metric">4 model architectures</span></div></div>
+            <span class="project-case-label">Stack</span>
+            <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS + EKS</span><span class="project-tag">Argo Workflows</span><span class="project-tag">H100 / A10G GPUs</span><span class="project-tag">Terraform</span><span class="project-tag">Helm</span><span class="project-tag">FastAPI</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Scope</span>
+            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">25 WorkflowTemplates</span><span class="project-metric">4 environments</span><span class="project-metric">4 model architectures</span></div></div>
           </div>
         </div>
-        <p style="margin-top:1rem;font-size:0.8rem;">Private enterprise work. Source code is not public.</p>
       </div>
 
       <div class="project-card featured">
@@ -1093,6 +1110,154 @@
           </div>
         </div>
         <p style="margin-top:1rem;font-size:0.8rem;">Private enterprise work. Source code is not public.</p>
+      </div>
+
+      <div class="project-card featured">
+        <span class="project-badge">ML ORCHESTRATION</span>
+        <div class="arch-row">
+          <a href="assets/architecture/next-best-action-platform.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/next-best-action-platform-thumb.webp" width="880" height="623" loading="lazy" alt="Platform architecture diagram" />
+            <span class="project-link">Platform: Open Full Diagram</span>
+          </a><a href="assets/architecture/recommendation-model-pipelines.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/recommendation-model-pipelines-thumb.webp" width="880" height="616" loading="lazy" alt="Model Pipelines architecture diagram" />
+            <span class="project-link">Model Pipelines: Open Full Diagram</span>
+          </a>
+        </div>
+        <h3>Next-Best-Action Platform</h3>
+        <div class="project-case">
+          <div class="project-case-row">
+            <span class="project-case-label">Problem</span>
+            <div class="project-case-content">Client data has to move from file arrival through GPU training and customer scoring, and recover cleanly when a job stalls.</div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">My Work</span>
+            <div class="project-case-content"><ul class="project-work"><li>Designed and operated the Argo Workflows orchestration for training and inference across AKS and EKS.</li><li>Scheduled H100 and A10G GPU pools with taints, tolerations, and node affinity.</li><li>Set controller parallelism limits and RBAC for workflow pods.</li></ul></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Stack</span>
+            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Argo Workflows</span><span class="project-tag">Argo Events</span><span class="project-tag">AKS + EKS</span><span class="project-tag">NVIDIA GPU</span><span class="project-tag">PostgreSQL</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Scope</span>
+            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">2 model families</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card featured">
+        <span class="project-badge">BATCH PLATFORM</span>
+        <div class="arch-row">
+          <a href="assets/architecture/credit-risk-feature-platform.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/credit-risk-feature-platform-thumb.webp" width="880" height="552" loading="lazy" alt="Platform architecture diagram" />
+            <span class="project-link">Platform: Open Full Diagram</span>
+          </a>
+        </div>
+        <h3>Credit-Risk Feature Platform</h3>
+        <div class="project-case">
+          <div class="project-case-row">
+            <span class="project-case-label">Problem</span>
+            <div class="project-case-content">Turning raw credit tables into a scored feature matrix takes long LLM and ML stages, with human approval between them.</div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">My Work</span>
+            <div class="project-case-content"><ul class="project-work"><li>Built the batch platform on AKS with five Argo WorkflowTemplates and a dedicated node pool.</li><li>Exposed five modules through an HTTP API that is reachable only over VPN.</li><li>Fixed a prompt-block flattening bug that had disabled prompt caching.</li></ul></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Stack</span>
+            <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS</span><span class="project-tag">Argo Workflows</span><span class="project-tag">FastAPI</span><span class="project-tag">LangGraph</span><span class="project-tag">Amazon Bedrock</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Scope</span>
+            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">5 WorkflowTemplates</span><span class="project-metric">5 modules</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card featured">
+        <span class="project-badge">LLM PRODUCT</span>
+        <div class="arch-row">
+          <a href="assets/architecture/ai-code-review-service.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/ai-code-review-service-thumb.webp" width="880" height="536" loading="lazy" alt="Service architecture diagram" />
+            <span class="project-link">Service: Open Full Diagram</span>
+          </a>
+        </div>
+        <h3>AI Code Review Service</h3>
+        <div class="project-case">
+          <div class="project-case-row">
+            <span class="project-case-label">Problem</span>
+            <div class="project-case-content">Teams needed a repeatable way to check whether a repository is ready for production.</div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">My Work</span>
+            <div class="project-case-content"><ul class="project-work"><li>Designed and shipped the product as a CLI and pytest plugin with an async submit/poll client.</li><li>Split the client from the engine and prompts, so the published package contains no internal IP.</li><li>Deployed it on AKS behind a private App Gateway with least-privilege RBAC, and added a CI stage where it reviews its own repository.</li></ul></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Stack</span>
+            <div class="project-case-content"><div class="project-tags"><span class="project-tag">AKS</span><span class="project-tag">FastAPI</span><span class="project-tag">Amazon Bedrock</span><span class="project-tag">PostgreSQL</span><span class="project-tag">Azure Artifacts</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Scope</span>
+            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">13 engineering dimensions</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card featured">
+        <span class="project-badge">INTEGRATION</span>
+        <div class="arch-row">
+          <a href="assets/architecture/enterprise-llm-gateway.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/enterprise-llm-gateway-thumb.webp" width="880" height="573" loading="lazy" alt="Gateway architecture diagram" />
+            <span class="project-link">Gateway: Open Full Diagram</span>
+          </a>
+        </div>
+        <h3>Enterprise LLM Gateway</h3>
+        <div class="project-case">
+          <div class="project-case-row">
+            <span class="project-case-label">Problem</span>
+            <div class="project-case-content">Applications need one governed endpoint for several model providers, with per-person keys, budgets, and cost tracking.</div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">My Work</span>
+            <div class="project-case-content"><ul class="project-work"><li>Added an LLM Gateway authentication mode to the credit-risk platform for Bedrock calls routed by model ID.</li><li>Restored prompt caching for those calls by fixing how prompt blocks were passed through.</li></ul></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Stack</span>
+            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Amazon Bedrock</span><span class="project-tag">Azure AI Foundry</span><span class="project-tag">FastAPI</span><span class="project-tag">AKS</span><span class="project-tag">PostgreSQL</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Scope</span>
+            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">Routing by model ID</span><span class="project-metric">Prompt caching</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card featured">
+        <span class="project-badge">TERRAFORM</span>
+        <div class="arch-row">
+          <a href="assets/architecture/hub-spoke-hybrid-network.webp" target="_blank" rel="noopener noreferrer" class="arch-link">
+            <img class="arch-thumb" src="assets/architecture/hub-spoke-hybrid-network-thumb.webp" width="880" height="534" loading="lazy" alt="Network architecture diagram" />
+            <span class="project-link">Network: Open Full Diagram</span>
+          </a>
+        </div>
+        <h3>Hub-and-Spoke Hybrid Network</h3>
+        <div class="project-case">
+          <div class="project-case-row">
+            <span class="project-case-label">Problem</span>
+            <div class="project-case-content">Workloads on Azure and AWS, and remote engineers, need private connectivity between the two clouds.</div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">My Work</span>
+            <div class="project-case-content"><ul class="project-work"><li>Codified a high-availability Azure-to-AWS site-to-site VPN in Terraform, with tunnel monitoring and alerting.</li><li>Wrote Terraform for the Azure hub/spoke VNet, AKS, App Gateway, Key Vault, and private PostgreSQL.</li><li>Wrote Terraform for the AWS side, including the VPC, EKS, and Client VPN.</li></ul></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Stack</span>
+            <div class="project-case-content"><div class="project-tags"><span class="project-tag">Terraform</span><span class="project-tag">Azure VNet</span><span class="project-tag">AWS VPC</span><span class="project-tag">VPN Gateway</span><span class="project-tag">Azure DevOps</span></div></div>
+          </div>
+          <div class="project-case-row">
+            <span class="project-case-label">Scope</span>
+            <div class="project-case-content"><div class="project-metrics"><span class="project-metric">2 clouds</span><span class="project-metric">Redundant tunnels</span></div></div>
+          </div>
+        </div>
       </div>
 
     </div>
