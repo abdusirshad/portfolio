@@ -101,6 +101,7 @@
     function show(index) {
       current = (index + STEPS.length) % STEPS.length;
       var step = STEPS[current];
+      pool.dataset.step = current; /* the drawing follows this in style.css */
       buttons.forEach(function (button, i) {
         if (i === current) button.setAttribute('aria-current', 'step');
         else button.removeAttribute('aria-current');
@@ -116,6 +117,7 @@
       clearInterval(timer);
       timer = wantsPlay && visible ? setInterval(function () { show(current + 1); }, INTERVAL) : null;
       play.textContent = wantsPlay ? 'Pause' : 'Play';
+      pool.toggleAttribute('data-playing', wantsPlay && visible);
       /* Announce steps only when the visitor is driving, not during autoplay. */
       status.setAttribute('aria-live', wantsPlay ? 'off' : 'polite');
     }
@@ -156,9 +158,51 @@
     update();
   }
 
+  /* Line figures (Hairline). Loaded only when one is about to come into view. */
+  function setUpFigures() {
+    var slots = document.querySelectorAll('[data-figure]');
+    if (!slots.length || !('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      observer.disconnect();
+      var script = document.createElement('script');
+      script.src = 'vendor/hairline.js';
+      script.onload = function () {
+        slots.forEach(function (slot) { window.Hairline[slot.dataset.figure](slot); });
+      };
+      document.head.appendChild(script);
+    }, { rootMargin: '600px' });
+    slots.forEach(function (slot) { observer.observe(slot); });
+  }
+
+  /* On phones the smaller project cards start folded, so the page is quicker to scan. */
+  function setUpProjects() {
+    var phone = window.matchMedia('(max-width: 40rem)');
+    var lists = document.querySelectorAll('.project:not(.wide) .project-work');
+    function sync() { lists.forEach(function (list) { list.open = !phone.matches; }); }
+    phone.addEventListener('change', sync);
+    sync();
+  }
+
+  /* Print every fold-out row, then restore what the visitor had open. */
+  function setUpPrint() {
+    var closed = [];
+    window.addEventListener('beforeprint', function () {
+      closed = Array.prototype.slice.call(document.querySelectorAll('details:not([open])'));
+      closed.forEach(function (row) { row.open = true; });
+    });
+    window.addEventListener('afterprint', function () {
+      closed.forEach(function (row) { row.open = false; });
+    });
+  }
+
   setUpTheme();
   setUpProgress();
   setUpMenu();
   setUpCurrentSection();
   setUpPool();
+  setUpFigures();
+  setUpProjects();
+  setUpPrint();
 })();
